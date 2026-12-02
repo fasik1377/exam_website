@@ -14,22 +14,22 @@ const GRADES = [
   { name: "Grade 12", note: "National exam preparation" },
 ];
 
-const STYLE: Record<string, { icon: LucideIcon; tint: string; color: string }> = {
-  English: { icon: Languages, tint: "from-violet-500/15", color: "text-violet-600 bg-violet-50" },
-  Mathematics: { icon: Calculator, tint: "from-blue-500/15", color: "text-blue-600 bg-blue-50" },
-  "Scholastic Aptitude": { icon: Brain, tint: "from-pink-500/15", color: "text-pink-600 bg-pink-50" },
-  Physics: { icon: Atom, tint: "from-sky-500/15", color: "text-sky-600 bg-sky-50" },
-  Chemistry: { icon: FlaskConical, tint: "from-orange-500/15", color: "text-orange-600 bg-orange-50" },
-  Biology: { icon: Dna, tint: "from-emerald-500/15", color: "text-emerald-600 bg-emerald-50" },
-  History: { icon: Landmark, tint: "from-amber-500/15", color: "text-amber-700 bg-amber-50" },
-  Geography: { icon: Globe2, tint: "from-teal-500/15", color: "text-teal-600 bg-teal-50" },
-  Economics: { icon: TrendingUp, tint: "from-indigo-500/15", color: "text-indigo-600 bg-indigo-50" },
+const STYLE: Record<string, { icon: LucideIcon; color: string }> = {
+  English: { icon: Languages, color: "text-violet-600 bg-violet-50" },
+  Mathematics: { icon: Calculator, color: "text-blue-600 bg-blue-50" },
+  "Scholastic Aptitude": { icon: Brain, color: "text-pink-600 bg-pink-50" },
+  Physics: { icon: Atom, color: "text-sky-600 bg-sky-50" },
+  Chemistry: { icon: FlaskConical, color: "text-orange-600 bg-orange-50" },
+  Biology: { icon: Dna, color: "text-emerald-600 bg-emerald-50" },
+  History: { icon: Landmark, color: "text-amber-700 bg-amber-50" },
+  Geography: { icon: Globe2, color: "text-teal-600 bg-teal-50" },
+  Economics: { icon: TrendingUp, color: "text-indigo-600 bg-indigo-50" },
 };
 
 /** Subjects added by the super admin get a neutral book icon. */
-const CODE_STYLE = { icon: Code2, tint: "from-cyan-500/15", color: "text-cyan-700 bg-cyan-50" };
+const CODE_STYLE = { icon: Code2, color: "text-cyan-700 bg-cyan-50" };
 const styleFor = (name: string) =>
-  STYLE[name] ?? (/web|program|coding|computer|software|\bict\b|\bit\b|information tech/i.test(name) ? CODE_STYLE : { icon: BookOpenText, tint: "from-slate-500/15", color: "text-slate-600 bg-slate-100" });
+  STYLE[name] ?? (/web|program|coding|computer|software|\bict\b|\bit\b|information tech/i.test(name) ? CODE_STYLE : { icon: BookOpenText, color: "text-slate-600 bg-slate-100" });
 
 const STREAM_ICON: Record<Stream, LucideIcon> = { natural: Atom, social: BookOpenText };
 
@@ -49,7 +49,7 @@ function Picker({ initialGrade, initialStream, personal, signedIn: user }: { ini
   const subjects = subjectsForStudent(grade, stream, all);
 
   return (
-    <div>
+    <div className="mt-10">
       <StepLabel n={1} text="Choose your grade" />
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="tablist" aria-label="Choose your grade">
         {GRADES.map((item, index) => {
@@ -68,7 +68,7 @@ function Picker({ initialGrade, initialStream, personal, signedIn: user }: { ini
               whileTap={{ scale: 0.98 }}
               className={`relative overflow-hidden rounded-2xl border p-5 text-left transition-colors ${active ? "border-transparent text-white" : "border-slate-200 bg-white hover:border-royal/40"}`}
             >
-              {active && <motion.span layoutId="grade-active" className="absolute inset-0 bg-gradient-to-br from-navy to-royal" transition={{ type: "spring", stiffness: 300, damping: 30 }} />}
+              {active && <motion.span layoutId="grade-active" className="absolute inset-0 bg-navy" transition={{ type: "spring", stiffness: 300, damping: 30 }} />}
               <span className="relative z-10 flex items-start justify-between">
                 <span className={`grid h-9 w-9 place-items-center rounded-xl text-sm font-extrabold ${active ? "bg-white/20 text-white" : "bg-gold text-navy"}`}>{item.name.split(" ")[1]}</span>
                 <ArrowRight size={18} className={`transition-transform ${active ? "translate-x-0" : "-translate-x-1 opacity-40"}`} />
@@ -107,7 +107,6 @@ function Picker({ initialGrade, initialStream, personal, signedIn: user }: { ini
 
       <AnimatePresence mode="wait">
         <motion.p key={grade + (withStream ? stream : "")} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl border border-gold/40 bg-gold/10 px-5 py-4 text-sm font-semibold text-navy">
-          <span className="text-lg">🎯</span>
           <span className="font-extrabold">{grade}</span>·
           {withStream ? (
             <>
@@ -115,7 +114,7 @@ function Picker({ initialGrade, initialStream, personal, signedIn: user }: { ini
               <span className="font-amharic text-slate-500">({STREAMS.find((s) => s.id === stream)?.amharic})</span>
             </>
           ) : <span className="font-extrabold">All subjects</span>}
-          — {user ? "pick a subject to start your practice exam." : "sign in or create a free student account, then pick a subject."}
+          : {user ? "pick a subject to start your practice exam." : "sign in or create a free student account, then pick a subject."}
         </motion.p>
       </AnimatePresence>
 
@@ -123,17 +122,16 @@ function Picker({ initialGrade, initialStream, personal, signedIn: user }: { ini
       <motion.div layout className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {subjects.map((subject, index) => {
-            const { icon: Icon, tint, color } = styleFor(subject.name);
+            const { icon: Icon, color } = styleFor(subject.name);
             const examHref = (name: string) => `/exam?grade=${encodeURIComponent(grade)}&subject=${encodeURIComponent(name)}`;
             return (
               <motion.div key={subject.name} layout initial={{ opacity: 0, scale: 0.92, y: 16 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.3, delay: index * 0.04 }}>
                 <Link
                   href={user ? examHref(subject.name) : `/login?next=${encodeURIComponent(examHref(subject.name))}`}
                   title={user ? undefined : "Sign in to practise"}
-                  className="card-lift group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-slate-200 bg-white p-5"
+                  className="transition-colors hover:border-royal/40 group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-slate-200 bg-white p-5"
                 >
-                  <span className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${tint} to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100`} />
-                  <span className={`relative grid h-12 w-12 shrink-0 place-items-center rounded-xl transition-transform duration-300 group-hover:-rotate-8 group-hover:scale-110 ${color}`}><Icon size={22} /></span>
+                  <span className={`relative grid h-12 w-12 shrink-0 place-items-center rounded-xl transition-transform duration-300 ${color}`}><Icon size={22} /></span>
                   <span className="relative min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-2 font-bold">
                       {subject.name}

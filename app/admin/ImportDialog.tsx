@@ -89,7 +89,7 @@ export default function ImportDialog({ defaultSubject, lockSubject = false, onCl
       <motion.div initial={{ opacity: 0, y: 30, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20 }} className="mx-auto my-6 max-w-3xl rounded-3xl bg-white p-6 shadow-2xl sm:p-8">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[.16em] text-royal">Bulk upload</p>
+            <p className="text-sm font-semibold text-royal">Bulk upload</p>
             <h2 className="mt-1 text-2xl font-extrabold">Upload questions from a file</h2>
             <p className="mt-1 text-sm text-slate-500">Word (.doc / .docx), PDF or text files — multiple choice and true/false. You review every question before it is published.</p>
           </div>
@@ -193,7 +193,7 @@ export default function ImportDialog({ defaultSubject, lockSubject = false, onCl
 
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
                 <p className="text-xs text-slate-500">{questions.length - ready.length > 0 ? "Questions that still need attention will not be published." : "All questions are ready."}</p>
-                <button type="button" disabled={!ready.length || publishing} onClick={publish} className="btn-shine inline-flex items-center gap-2 rounded-xl bg-navy px-5 py-3 text-sm font-bold text-white hover:bg-royal disabled:opacity-50">
+                <button type="button" disabled={!ready.length || publishing} onClick={publish} className="inline-flex items-center gap-2 rounded-xl bg-navy px-5 py-3 text-sm font-bold text-white hover:bg-royal disabled:opacity-50">
                   {publishing ? <LoaderCircle size={17} className="animate-spin" /> : <CheckCircle2 size={17} />} Publish {ready.length} question{ready.length === 1 ? "" : "s"}
                 </button>
               </div>

@@ -1,16 +1,19 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, Coins, Gift, LoaderCircle, ShoppingBag, Sparkles, Swords, Timer, X, Zap } from "lucide-react";
+import { BookOpen, Calendar, Check, CheckCircle2, Coins, Compass, Flag, Flame, Gift, List, LoaderCircle, Scissors, ShoppingBag, Swords, Tag, Target, Timer, Trophy, X, Zap, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import RankBadge from "@/app/components/RankBadge";
 import { frameRing, type Gear, type ShopItem } from "@/lib/shop";
+
+const ICONS: Record<string, LucideIcon> = { list: List, book: BookOpen, check: CheckCircle2, target: Target, calendar: Calendar, flame: Flame, zap: Zap, flag: Flag, compass: Compass, scissors: Scissors, timer: Timer };
+const iconFor = (key: string) => ICONS[key] ?? Target;
 
 type Quest = { id: string; title: string; icon: string; reward: number; target: number; progress: number; done: boolean; claimed: boolean };
 type Board = { top: { rank: number; name: string; score: number; correct: number; total: number; frame: string | null; title: string | null; me: boolean }[]; me: { rank: number; score: number } | null; players: number };
 type Challenge = { available: boolean; reason?: string; size: number; resetsIn: number; run: { score: number; correct: number; total: number; coins: number; finished: boolean } | null; board: Board };
 type Shop = { items: ShopItem[]; wallet: { balance: number; earned: number }; gear: Gear; history: { amount: number; reason: string; at: string }[] };
 
-const MEDAL = ["", "🥇", "🥈", "🥉"];
 const REASON: Record<string, string> = { correct: "Correct answer", combo: "Streak bonus", "daily-goal": "Daily goal", challenge: "Daily challenge", quest: "Weekly quest", badge: "Badge unlocked", "weekly-top": "Student of the week", shop: "Shop" };
 const get = async <T,>(url: string): Promise<T | null> => { const r = await fetch(url, { cache: "no-store" }).catch(() => null); return r?.ok ? r.json() : null; };
 const hm = (ms: number) => { const h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000); return h ? `${h}h ${m}m` : `${m}m`; };
@@ -44,7 +47,7 @@ export default function Compete({ coins, onCoins }: { coins: number; onCoins: (b
     setClaiming(null);
     if (!r?.ok) return setToast(data?.error || "Could not claim.");
     onCoins(data.wallet.balance);
-    setToast(`+${data.coins} coins — quest complete! 🎉`);
+    setToast(`Quest complete: +${data.coins} coins`);
     setQuests((cur) => (cur ? { ...cur, quests: cur.quests.map((x) => (x.id === q.id ? { ...x, claimed: true } : x)) } : cur));
   }
 
@@ -58,7 +61,7 @@ export default function Compete({ coins, onCoins }: { coins: number; onCoins: (b
         </div>
         <div className="flex items-center gap-2">
           <motion.span key={coins} initial={{ scale: 1.25 }} animate={{ scale: 1 }} className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3.5 py-2 text-sm font-extrabold text-amber-700 ring-1 ring-amber-200"><Coins size={16} />{coins.toLocaleString()} coins</motion.span>
-          <button type="button" onClick={() => setShopOpen(true)} className="btn-shine inline-flex items-center gap-1.5 rounded-xl bg-navy px-4 py-2 text-sm font-bold text-white hover:bg-royal"><ShoppingBag size={15} /> Shop</button>
+          <button type="button" onClick={() => setShopOpen(true)} className="inline-flex items-center gap-1.5 rounded-xl bg-navy px-4 py-2 text-sm font-bold text-white hover:bg-royal"><ShoppingBag size={15} /> Shop</button>
         </div>
       </div>
 
@@ -67,7 +70,7 @@ export default function Compete({ coins, onCoins }: { coins: number; onCoins: (b
         <div className="border-b border-slate-100 p-6 lg:border-b-0 lg:border-r">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[.14em] text-royal"><Zap size={13} /> Daily challenge</p>
+              <p className="flex items-center gap-1.5 text-sm font-semibold text-royal"><Zap size={13} /> Daily challenge</p>
               <p className="mt-1 text-lg font-extrabold">{challenge?.available ? `${challenge.size} questions · same for your whole class` : "Daily challenge"}</p>
             </div>
             {challenge && <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600"><Timer size={12} /> new in {hm(challenge.resetsIn)}</span>}
@@ -77,12 +80,12 @@ export default function Compete({ coins, onCoins }: { coins: number; onCoins: (b
           ) : (
             <>
               {run?.finished ? (
-                <div className="mt-4 flex items-center gap-4 rounded-2xl bg-gradient-to-r from-blue-50 to-white p-4">
-                  <span className="text-3xl">{challenge.board.me && challenge.board.me.rank <= 3 ? MEDAL[challenge.board.me.rank] : "🏁"}</span>
+                <div className="mt-4 flex items-center gap-4 rounded-2xl bg-blue-50 p-4">
+                  {challenge.board.me ? <RankBadge rank={challenge.board.me.rank} size="lg" /> : <Trophy size={28} className="text-gold" />}
                   <div className="text-sm"><p className="text-lg font-extrabold">{run.score} points</p><p className="text-slate-500">{run.correct}/{run.total} correct · rank #{challenge.board.me?.rank} of {challenge.board.players} · +{run.coins} coins</p></div>
                 </div>
               ) : (
-                <Link href="/challenge" className="btn-shine mt-4 flex items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-royal to-navy p-4 text-white">
+                <Link href="/challenge" className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-royal p-4 text-white">
                   <span><span className="block text-lg font-extrabold">{run ? "Continue today's challenge" : "Play today's challenge"}</span><span className="text-sm text-white/75">100 points per correct answer + speed bonus · one try</span></span>
                   <span className="grid h-11 w-11 place-items-center rounded-full bg-gold text-navy"><Zap size={20} /></span>
                 </Link>
@@ -90,7 +93,7 @@ export default function Compete({ coins, onCoins }: { coins: number; onCoins: (b
               <ol className="mt-4 grid gap-1.5">
                 {challenge.board.top.slice(0, 5).map((r) => (
                   <li key={r.rank} className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm ${r.me ? "bg-royal/10 ring-1 ring-royal/30" : "bg-slate-50"}`}>
-                    <span className="w-6 text-center font-extrabold">{MEDAL[r.rank] || r.rank}</span>
+                    <RankBadge rank={r.rank} />
                     <Avatar name={r.name} frame={r.frame} size="h-7 w-7 text-xs" />
                     <span className="min-w-0 flex-1 truncate font-bold">{r.name}{r.title && <span className="ml-1.5 rounded-full bg-violet-50 px-1.5 py-0.5 text-[10px] font-bold text-violet-700">{r.title}</span>}{r.me && <span className="ml-1 text-xs text-royal">(you)</span>}</span>
                     <span className="font-extrabold tabular-nums">{r.score}</span>
@@ -104,7 +107,7 @@ export default function Compete({ coins, onCoins }: { coins: number; onCoins: (b
 
         {/* Weekly quests */}
         <div className="p-6">
-          <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[.14em] text-royal"><Gift size={13} /> Weekly quests</p>
+          <p className="flex items-center gap-1.5 text-sm font-semibold text-royal"><Gift size={13} /> Weekly quests</p>
           <p className="mt-1 text-lg font-extrabold">Finish quests, claim coins</p>
           {quests && <p className="text-xs text-slate-500">New quests every Saturday at 12:00 PM</p>}
           <ul className="mt-4 grid gap-2.5">
@@ -112,7 +115,7 @@ export default function Compete({ coins, onCoins }: { coins: number; onCoins: (b
             {quests?.quests.map((q) => (
               <li key={q.id} className={`rounded-2xl border p-3.5 ${q.claimed ? "border-green-200 bg-green-50/50" : q.done ? "border-amber-300 bg-amber-50/60" : "border-slate-200"}`}>
                 <div className="flex items-center gap-3">
-                  <span className="text-2xl">{q.icon}</span>
+                  {(() => { const Icon = iconFor(q.icon); return <Icon size={22} className="shrink-0 text-royal" />; })()}
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-bold">{q.title}</p>
                     <div className="mt-1.5 flex items-center gap-2">
@@ -182,9 +185,9 @@ export function ShopDialog({ onClose, onCoins }: { onClose: () => void; onCoins:
                 const afford = shop.wallet.balance >= item.price;
                 return (
                   <div key={item.id} className={`flex items-center gap-3 rounded-2xl border p-3 ${equipped ? "border-royal bg-blue-50/50" : "border-slate-200"}`}>
-                    {item.kind === "powerup" ? <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-slate-100 text-xl">{item.icon}</span>
+                    {item.kind === "powerup" ? <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-slate-100 text-navy">{(() => { const Icon = iconFor(item.icon); return <Icon size={18} />; })()}</span>
                       : item.kind === "frame" ? <Avatar name="Y" frame={item.id} size="h-10 w-10 text-sm" />
-                      : <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-violet-50 text-violet-600"><Sparkles size={18} /></span>}
+                      : <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-violet-50 text-violet-600"><Tag size={18} /></span>}
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-extrabold">{item.name}{count > 0 && <span className="ml-1.5 rounded-full bg-royal/10 px-1.5 text-[11px] text-royal">×{count}</span>}</p>
                       <p className="text-xs text-slate-500">{item.detail}</p>

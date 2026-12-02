@@ -5,8 +5,8 @@ export type ShopItem =
   | { id: string; kind: "title"; name: string; detail: string; price: number };
 
 export const SHOP: ShopItem[] = [
-  { id: "fifty", kind: "powerup", name: "50 / 50", detail: "Removes two wrong answers from a practice question.", price: 15, icon: "✂️" },
-  { id: "time", kind: "powerup", name: "+30 seconds", detail: "Adds 30 seconds to the timer of a practice question.", price: 10, icon: "⏱️" },
+  { id: "fifty", kind: "powerup", name: "50 / 50", detail: "Removes two wrong answers from a practice question.", price: 15, icon: "scissors" },
+  { id: "time", kind: "powerup", name: "+30 seconds", detail: "Adds 30 seconds to the timer of a practice question.", price: 10, icon: "timer" },
   { id: "frame-gold", kind: "frame", name: "Gold frame", detail: "A shining gold ring around your avatar.", price: 60, ring: "ring-[#F4B740]" },
   { id: "frame-emerald", kind: "frame", name: "Emerald frame", detail: "Calm green — for steady learners.", price: 80, ring: "ring-emerald-500" },
   { id: "frame-fire", kind: "frame", name: "Fire frame", detail: "Red-hot, for students on a streak.", price: 120, ring: "ring-orange-500" },

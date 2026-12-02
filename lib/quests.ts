@@ -12,17 +12,17 @@ type Metric = "answers" | "correct" | "days" | "challenges" | "accuracy" | "run"
 type Template = { id: string; title: string; metric: Metric; target: number; reward: number; icon: string };
 
 const TEMPLATES: Template[] = [
-  { id: "answers-40", title: "Answer 40 questions", metric: "answers", target: 40, reward: 25, icon: "📝" },
-  { id: "answers-80", title: "Answer 80 questions", metric: "answers", target: 80, reward: 45, icon: "📚" },
-  { id: "correct-25", title: "Get 25 answers right", metric: "correct", target: 25, reward: 30, icon: "✅" },
-  { id: "correct-50", title: "Get 50 answers right", metric: "correct", target: 50, reward: 50, icon: "🎯" },
-  { id: "days-4", title: "Practise on 4 different days", metric: "days", target: 4, reward: 35, icon: "📅" },
-  { id: "days-6", title: "Practise on 6 different days", metric: "days", target: 6, reward: 55, icon: "🔥" },
-  { id: "challenges-3", title: "Finish 3 daily challenges", metric: "challenges", target: 3, reward: 40, icon: "⚡" },
-  { id: "challenges-5", title: "Finish 5 daily challenges", metric: "challenges", target: 5, reward: 60, icon: "🏁" },
-  { id: "accuracy-80", title: "Score 80% or more (min. 20 answers)", metric: "accuracy", target: 80, reward: 45, icon: "🏹" },
-  { id: "run-7", title: "Get 7 right in a row", metric: "run", target: 7, reward: 35, icon: "⚡" },
-  { id: "subjects-3", title: "Practise 3 different subjects", metric: "subjects", target: 3, reward: 30, icon: "🧭" },
+  { id: "answers-40", title: "Answer 40 questions", metric: "answers", target: 40, reward: 25, icon: "list" },
+  { id: "answers-80", title: "Answer 80 questions", metric: "answers", target: 80, reward: 45, icon: "book" },
+  { id: "correct-25", title: "Get 25 answers right", metric: "correct", target: 25, reward: 30, icon: "check" },
+  { id: "correct-50", title: "Get 50 answers right", metric: "correct", target: 50, reward: 50, icon: "target" },
+  { id: "days-4", title: "Practise on 4 different days", metric: "days", target: 4, reward: 35, icon: "calendar" },
+  { id: "days-6", title: "Practise on 6 different days", metric: "days", target: 6, reward: 55, icon: "flame" },
+  { id: "challenges-3", title: "Finish 3 daily challenges", metric: "challenges", target: 3, reward: 40, icon: "zap" },
+  { id: "challenges-5", title: "Finish 5 daily challenges", metric: "challenges", target: 5, reward: 60, icon: "flag" },
+  { id: "accuracy-80", title: "Score 80% or more (min. 20 answers)", metric: "accuracy", target: 80, reward: 45, icon: "target" },
+  { id: "run-7", title: "Get 7 right in a row", metric: "run", target: 7, reward: 35, icon: "zap" },
+  { id: "subjects-3", title: "Practise 3 different subjects", metric: "subjects", target: 3, reward: 30, icon: "compass" },
 ];
 
 function pick(seed: string, n: number) {

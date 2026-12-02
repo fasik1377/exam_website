@@ -1,6 +1,6 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Atom, BookOpenText, CheckCircle2, Clock3, Hash, MessageCircle, Rocket, Target, Trophy, XCircle, Zap } from "lucide-react";
+import { ArrowRight, Atom, Award, BookOpenText, CheckCircle2, Clock3, Hash, MessageCircle, Rocket, Target, Trophy, XCircle, Zap } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Brand from "@/app/components/Brand";
@@ -89,11 +89,10 @@ export default function StudentDashboard() {
       </header>
 
       <div className="mx-auto grid max-w-6xl gap-6 px-5 py-8">
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy via-[#12306b] to-royal p-6 text-white sm:p-8">
-          <div className="bg-grid absolute inset-0" />
+        <section className="relative overflow-hidden rounded-3xl bg-navy p-6 text-white sm:p-8">
           <div className="relative">
-            <p className="text-xs font-bold uppercase tracking-[.18em] text-gold">Student dashboard</p>
-            <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Welcome back{data ? `, ${data.user.name.split(" ")[0]}` : ""} 👋</h1>
+            <p className="text-sm font-semibold text-gold">Student dashboard</p>
+            <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Welcome back{data ? `, ${data.user.name.split(" ")[0]}` : ""}</h1>
             <p className="mt-2 max-w-xl text-white/75">{data?.streak ? `You're on a ${data.streak}-day streak — keep it going!` : "Answer a few questions today to start your streak."}</p>
             <p className="mt-1 font-amharic text-sm text-white/55">ዕውቀት ለሁሉም፣ ስኬት ለሁሉም።</p>
             <div className="mt-6 border-t border-white/10 pt-6">
@@ -108,7 +107,7 @@ export default function StudentDashboard() {
         <AnimatePresence>
           {badgeNote && !!data?.newBadges?.length && (
             <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm">
-              <span className="text-2xl">🏅</span>
+              <Award size={24} className="shrink-0 text-amber-600" />
               <p className="flex-1"><b>New badge{data.newBadges.length > 1 ? "s" : ""}: {data.newBadges.join(", ")}</b> — +{data.newBadges.length * data.badgeCoins} coins added to your wallet.</p>
               <button type="button" onClick={() => setBadgeNote(false)} aria-label="Dismiss" className="rounded-lg px-2 py-1 font-bold text-amber-800 hover:bg-amber-100">✕</button>
             </motion.div>
@@ -119,20 +118,20 @@ export default function StudentDashboard() {
 
         {/* Recommended next step */}
         {data?.recommendation && grade && (
-          <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col gap-4 rounded-3xl border-2 border-gold/60 bg-gradient-to-r from-amber-50 to-white p-5 sm:flex-row sm:items-center">
+          <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col gap-4 rounded-3xl border-2 border-gold/60 bg-amber-50 p-5 sm:flex-row sm:items-center">
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gold text-navy"><Rocket size={22} /></span>
             <div className="flex-1">
-              <p className="text-xs font-bold uppercase tracking-[.16em] text-amber-700">Recommended for you</p>
+              <p className="text-sm font-semibold text-amber-700">Recommended for you</p>
               <p className="text-lg font-extrabold">Practise {data.recommendation.subject}</p>
               <p className="text-sm text-slate-600">{data.recommendation.reason}</p>
             </div>
-            <Link href={examLink(data.recommendation.subject)} className="btn-shine inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3 text-sm font-bold text-white hover:bg-royal">Start now <ArrowRight size={16} /></Link>
+            <Link href={examLink(data.recommendation.subject)} className="inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3 text-sm font-bold text-white hover:bg-royal">Start now <ArrowRight size={16} /></Link>
           </motion.section>
         )}
 
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {tiles.map((t, i) => (
-            <motion.div key={t.label} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }} className="card-lift rounded-2xl border border-slate-200 bg-white p-5">
+            <motion.div key={t.label} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }} className="transition-colors hover:border-royal/40 rounded-2xl border border-slate-200 bg-white p-5">
               <span className={`grid h-10 w-10 place-items-center rounded-xl ${t.tint}`}><t.icon size={20} /></span>
               <p className="mt-4 text-3xl font-extrabold tabular-nums">{t.value}</p>
               <p className="text-sm text-slate-500">{t.label}</p>
@@ -168,7 +167,7 @@ export default function StudentDashboard() {
               </div>
               <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {grade && subjectsForStudent(grade, stream, subjectList).map((s) => (
-                  <Link key={s.name} href={examLink(s.name)} className="card-lift group flex items-center gap-3 rounded-2xl border border-slate-200 p-4">
+                  <Link key={s.name} href={examLink(s.name)} className="transition-colors hover:border-royal/40 group flex items-center gap-3 rounded-2xl border border-slate-200 p-4">
                     <span className="grid h-10 w-10 place-items-center rounded-xl bg-royal/10 font-extrabold text-royal">{s.name.charAt(0)}</span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-bold">{s.name}</span>
@@ -191,12 +190,12 @@ export default function StudentDashboard() {
             <pre aria-hidden className="pointer-events-none absolute -right-6 top-3 hidden font-mono text-[12px] leading-5 text-white/[.08] sm:block">{SNIPPET}</pre>
             <div className="relative grid gap-4 sm:grid-cols-[1fr_auto] sm:items-center">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[.16em] text-gold">{name}</p>
+                <p className="text-sm font-semibold text-gold">{name}</p>
                 <h2 className="mt-1 text-xl font-extrabold">Code playground — try it yourself</h2>
                 <p className="mt-1 max-w-xl text-sm text-white/70">Write HTML, CSS and JavaScript and watch it run instantly, with a console for your <code className="font-mono text-gold">console.log()</code> output. Start from an example or a blank page.</p>
                 <p className="mt-3 flex flex-wrap gap-1.5 text-[11px] font-bold">{["HTML", "CSS", "JavaScript"].map((l, k) => <span key={l} className="rounded-full bg-white/10 px-2.5 py-1"><i className={`mr-1.5 inline-block h-2 w-2 rounded-full ${["bg-[#e34c26]", "bg-[#2965f1]", "bg-[#f7df1e]"][k]}`} />{l}</span>)}</p>
               </div>
-              <Link href={`/playground?subject=${encodeURIComponent(name)}`} className="btn-shine inline-flex items-center justify-center gap-2 rounded-xl bg-green-600 px-5 py-3 text-sm font-bold text-white hover:bg-green-500"><span className="font-mono">&lt;/&gt;</span> Open playground</Link>
+              <Link href={`/playground?subject=${encodeURIComponent(name)}`} className="inline-flex items-center justify-center gap-2 rounded-xl bg-green-600 px-5 py-3 text-sm font-bold text-white hover:bg-green-500"><span className="font-mono">&lt;/&gt;</span> Open playground</Link>
             </div>
           </motion.section>
         ))}
@@ -265,7 +264,7 @@ export default function StudentDashboard() {
           </div>
           <div className="flex flex-wrap gap-2">
             <Link href="/chat?subject=Mathematics" className="inline-flex items-center gap-2 rounded-xl bg-gold px-4 py-2.5 text-sm font-bold text-navy"><MessageCircle size={16} /> Ask a teacher</Link>
-            <Link href="/chat" className="glass inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold"><Hash size={16} /> Study rooms</Link>
+            <Link href="/chat" className="bg-white/10 ring-1 ring-white/15 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold"><Hash size={16} /> Study rooms</Link>
           </div>
         </section>
       </div>

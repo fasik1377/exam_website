@@ -2,6 +2,7 @@
 import { motion } from "framer-motion";
 import { CalendarClock, Crown, LoaderCircle, Mail, RotateCcw, Save, Sigma, Users } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import RankBadge from "@/app/components/RankBadge";
 
 type Criteria = { accuracyWeight: number; volumeWeight: number; consistencyWeight: number; minAnswers: number; minDays: number; volumeCap: number; scope: "overall" | "grade"; emailWinners: boolean };
 type Row = { userId: string; name: string; grade: string | null; answers: number; correct: number; days: number; subjects: number; accuracy: number; smoothedAccuracy: number; score: number; rank: number | null };
@@ -11,7 +12,6 @@ type Data = {
   live: Row[];
   history: { key: string; label: string; scope: string; trigger: string; createdAt: string; winners: (Row & { rank: number })[] }[];
 };
-const MEDAL = ["", "🥇", "🥈", "🥉"];
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
 async function fetchData(): Promise<{ data?: Data; error?: string }> {
@@ -86,7 +86,7 @@ export default function TopStudentsSection({ onToast }: { onToast: (ok: boolean,
     <div className="mt-5 grid gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[.16em] text-royal">Recognition</p>
+          <p className="text-sm font-semibold text-royal">Recognition</p>
           <h1 className="mt-1 text-3xl font-extrabold tracking-tight">Top students of the week</h1>
           <p className="mt-1 text-sm text-slate-500">Every Saturday at 12:00 PM (Addis Ababa) the top 3 are announced, shown to all students, and notified in the app{form.emailWinners ? " and by email" : ""}.</p>
         </div>
@@ -166,7 +166,7 @@ export default function TopStudentsSection({ onToast }: { onToast: (ok: boolean,
               <tbody>
                 {preview.slice(0, 25).map((r) => (
                   <tr key={r.userId} className={`border-t border-slate-100 ${r.eligible ? "" : "text-slate-400"}`}>
-                    <td className="py-2.5 pr-2 font-extrabold">{r.rank ? (r.rank <= 3 ? MEDAL[r.rank] : r.rank) : "–"}</td>
+                    <td className="py-2.5 pr-2 font-extrabold">{r.rank ? <RankBadge rank={r.rank} /> : "–"}</td>
                     <td className="py-2.5"><span className="font-bold">{r.name}</span><span className="block text-xs text-slate-500">{r.grade ?? "No grade"}{!r.eligible && ` · needs ${Math.max(0, form.minAnswers - r.answers) ? `${Math.max(0, form.minAnswers - r.answers)} answers` : ""}${Math.max(0, form.minAnswers - r.answers) && Math.max(0, form.minDays - r.days) ? " & " : ""}${Math.max(0, form.minDays - r.days) ? `${Math.max(0, form.minDays - r.days)} days` : ""}`}</span></td>
                     <td className="py-2.5 text-right tabular-nums">{r.answers}</td>
                     <td className="py-2.5 text-right tabular-nums">{pct(r.accuracy)}</td>
@@ -197,7 +197,7 @@ export default function TopStudentsSection({ onToast }: { onToast: (ok: boolean,
               <li key={h.key} className="rounded-2xl border border-slate-200 p-4">
                 <p className="flex items-center justify-between text-sm font-extrabold">{h.label}<span className="text-[11px] font-bold text-slate-400">{h.scope === "grade" ? "by grade" : "overall"}</span></p>
                 {h.winners.length ? (
-                  <ol className="mt-2 grid gap-1 text-sm">{h.winners.map((w) => <li key={`${w.userId}-${w.rank}`} className="flex items-center gap-2"><span>{MEDAL[w.rank]}</span><span className="flex-1 truncate font-semibold">{w.name}</span><span className="text-xs text-slate-500">{w.grade ?? ""}</span><b className="tabular-nums">{w.score}</b></li>)}</ol>
+                  <ol className="mt-2 grid gap-1 text-sm">{h.winners.map((w) => <li key={`${w.userId}-${w.rank}`} className="flex items-center gap-2"><RankBadge rank={w.rank} /><span className="flex-1 truncate font-semibold">{w.name}</span><span className="text-xs text-slate-500">{w.grade ?? ""}</span><b className="tabular-nums">{w.score}</b></li>)}</ol>
                 ) : <p className="mt-2 text-sm text-slate-500">No one qualified this week.</p>}
               </li>
             ))}

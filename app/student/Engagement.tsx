@@ -1,6 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
-import { Award, Coins, Crown, Flame, Gift, Lock, Medal, ShoppingBag, Sparkles, Star, Swords, Target, Trophy, Zap, type LucideIcon } from "lucide-react";
+import { Award, CheckCircle2, Coins, Crown, Flame, Gift, Lock, Medal, ShoppingBag, Star, Swords, Target, Trophy, Zap, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { Avatar } from "./Compete";
 import { useEffect, useState } from "react";
@@ -9,7 +9,7 @@ export type Level = { level: number; title: string; xp: number; floor: number; n
 export type Badge = { id: string; name: string; detail: string; earned: boolean; have: number; need: number };
 type Board = { scope: string; players: number; top: { rank: number; name: string; xp: number; answers: number; me: boolean; frame?: string | null; title?: string | null }[]; me: { rank: number; xp: number } | null };
 
-const BADGE_ICON: Record<string, LucideIcon> = { first: Star, "ten-correct": Sparkles, fifty: Medal, hundred: Crown, run5: Zap, streak3: Flame, streak7: Flame, explorer: Target, accurate: Trophy, goal: Award, challenger: Swords, champion: Crown, "quest-master": Gift, collector: Coins, shopper: ShoppingBag };
+const BADGE_ICON: Record<string, LucideIcon> = { first: Star, "ten-correct": CheckCircle2, fifty: Medal, hundred: Crown, run5: Zap, streak3: Flame, streak7: Flame, explorer: Target, accurate: Trophy, goal: Award, challenger: Swords, champion: Crown, "quest-master": Gift, collector: Coins, shopper: ShoppingBag };
 const dayName = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString("en-GB", { weekday: "short" });
 
 /** Level, XP bar and today's goal ring — the top of the student dashboard. */
@@ -20,14 +20,14 @@ export function LevelCard({ level, today, goal, streak }: { level: Level; today:
     <div className="grid gap-5 sm:grid-cols-[1fr_auto] sm:items-center">
       <div>
         <div className="flex items-center gap-3">
-          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gold text-2xl font-extrabold text-navy shadow-lg shadow-gold/30">{level.level}</span>
+          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gold text-2xl font-extrabold text-navy">{level.level}</span>
           <div>
-            <p className="text-xs font-bold uppercase tracking-[.16em] text-gold">Level {level.level}</p>
+            <p className="text-sm font-semibold text-gold">Level {level.level}</p>
             <p className="text-xl font-extrabold">{level.title}</p>
           </div>
         </div>
         <div className="mt-4 h-3 overflow-hidden rounded-full bg-white/15">
-          <motion.div className="h-full rounded-full bg-gradient-to-r from-gold to-amber-300" initial={{ width: 0 }} animate={{ width: `${Math.max(level.progress * 100, 2)}%` }} transition={{ duration: 1, ease: "easeOut" }} />
+          <motion.div className="h-full rounded-full bg-gold" initial={{ width: 0 }} animate={{ width: `${Math.max(level.progress * 100, 2)}%` }} transition={{ duration: 1, ease: "easeOut" }} />
         </div>
         <p className="mt-2 text-sm text-white/70">
           <b className="text-white">{level.xp.toLocaleString()} XP</b>
@@ -44,7 +44,7 @@ export function LevelCard({ level, today, goal, streak }: { level: Level; today:
         </div>
         <div>
           <p className="text-sm font-bold">Daily goal</p>
-          <p className="max-w-[10rem] text-xs text-white/70">{done >= 1 ? "Goal complete — amazing work! 🎉" : `${goal - today} more answer${goal - today === 1 ? "" : "s"} today`}</p>
+          <p className="max-w-[10rem] text-xs text-white/70">{done >= 1 ? "Daily goal reached." : `${goal - today} more answer${goal - today === 1 ? "" : "s"} today`}</p>
           <p className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-orange-500/20 px-2 py-0.5 text-xs font-bold text-orange-200"><Flame size={12} />{streak}-day streak</p>
         </div>
       </div>
@@ -81,8 +81,8 @@ export function Badges({ badges }: { badges: Badge[] }) {
         const Icon = BADGE_ICON[b.id] ?? Award;
         return (
           <motion.div key={b.id} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.04 }} title={b.detail}
-            className={`relative rounded-2xl border p-3.5 text-center ${b.earned ? "border-gold/50 bg-gradient-to-b from-amber-50 to-white" : "border-slate-200 bg-slate-50"}`}>
-            <span className={`mx-auto grid h-11 w-11 place-items-center rounded-full ${b.earned ? "bg-gold text-navy shadow-md shadow-gold/30" : "bg-slate-200 text-slate-400"}`}>
+            className={`relative rounded-2xl border p-3.5 text-center ${b.earned ? "border-gold/50 bg-amber-50" : "border-slate-200 bg-slate-50"}`}>
+            <span className={`mx-auto grid h-11 w-11 place-items-center rounded-full ${b.earned ? "bg-gold text-navy" : "bg-slate-200 text-slate-400"}`}>
               {b.earned ? <Icon size={20} /> : <Lock size={16} />}
             </span>
             <p className={`mt-2 text-sm font-extrabold ${b.earned ? "" : "text-slate-500"}`}>{b.name}</p>

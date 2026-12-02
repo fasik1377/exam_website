@@ -126,7 +126,7 @@ export default function Playground({ storageKey, initial, title = "Code playgrou
         <button type="button" onClick={reset} title="Clear the editors" className="rounded-lg p-2 text-slate-500 hover:bg-white hover:text-red-600"><RotateCcw size={15} /></button>
         <button type="button" onClick={download} title="Download as an .html file" className="rounded-lg p-2 text-slate-500 hover:bg-white hover:text-navy"><Download size={15} /></button>
         <button type="button" onClick={() => setFull((f) => !f)} title={full ? "Exit full screen (Esc)" : "Full screen"} className="rounded-lg p-2 text-slate-500 hover:bg-white hover:text-navy">{full ? <Minimize2 size={15} /> : <Maximize2 size={15} />}</button>
-        <button type="button" onClick={run} title="Run (Ctrl+Enter)" className="btn-shine inline-flex items-center gap-1.5 rounded-lg bg-green-600 px-3.5 py-1.5 text-sm font-bold text-white hover:bg-green-700"><Play size={14} fill="currentColor" /> Run</button>
+        <button type="button" onClick={run} title="Run (Ctrl+Enter)" className="inline-flex items-center gap-1.5 rounded-lg bg-green-600 px-3.5 py-1.5 text-sm font-bold text-white hover:bg-green-700"><Play size={14} fill="currentColor" /> Run</button>
         {onClose && <button type="button" onClick={onClose} aria-label="Close playground" className="rounded-lg p-2 text-slate-500 hover:bg-white hover:text-navy"><X size={17} /></button>}
       </div>
 

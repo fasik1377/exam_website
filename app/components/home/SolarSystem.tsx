@@ -74,12 +74,12 @@ export default function SolarSystem({ reduce = false }: { reduce?: boolean }) {
       <div className="pointer-events-none absolute inset-x-0 bottom-[-2%] flex justify-center">
         <AnimatePresence mode="wait">
           {active ? (
-            <motion.div key={active.name} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="glass max-w-xs rounded-2xl px-4 py-2.5 text-center text-sm">
+            <motion.div key={active.name} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="bg-white/10 ring-1 ring-white/15 max-w-xs rounded-2xl px-4 py-2.5 text-center text-sm">
               <span className="font-bold text-gold">{active.name}</span> <span className="text-white/80">— {active.fact}</span>
             </motion.div>
           ) : (
             <motion.p key="hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="rounded-full bg-white/5 px-3 py-1 text-xs font-semibold text-white/50">
-              🪐 Hover or tap a planet to explore
+              Hover or tap a planet to explore
             </motion.p>
           )}
         </AnimatePresence>

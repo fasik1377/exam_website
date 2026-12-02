@@ -1,12 +1,13 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, Coins, LoaderCircle, Timer, Trophy, XCircle, Zap } from "lucide-react";
+import { CheckCircle2, Coins, LoaderCircle, Target, Timer, Trophy, XCircle, Zap } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import AccountMenu from "@/app/components/AccountMenu";
 import BackButton from "@/app/components/BackButton";
 import Brand from "@/app/components/Brand";
 import RichText from "@/app/components/RichText";
+import RankBadge from "@/app/components/RankBadge";
 import { Avatar } from "@/app/student/Compete";
 
 type Q = { index: number; total: number; subject: string; type: "mcq" | "truefalse"; question: string; choices: string[]; limit: number; left: number; unit: string; year: string };
@@ -15,7 +16,6 @@ type Board = { top: { rank: number; name: string; score: number; correct: number
 type State = { available: boolean; reason?: string; size: number; resetsIn: number; grade: string; run: RunSummary | null; question: Q | null; board: Board };
 type Feedback = { choice: number; correct: boolean; timedOut: boolean; points: number; correctAnswer: number; explanation: string };
 
-const MEDAL = ["", "🥇", "🥈", "🥉"];
 const letter = (i: number) => String.fromCharCode(65 + i);
 
 export default function ChallengePage() {
@@ -105,7 +105,7 @@ export default function ChallengePage() {
         {error && <p className="mb-4 rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-700">{error}</p>}
         {!state ? <div className="h-80 animate-pulse rounded-3xl bg-slate-100" /> : !state.available ? (
           <section className="rounded-3xl border border-slate-200 bg-white p-8 text-center">
-            <p className="text-4xl">⚡</p>
+            <Zap size={36} className="mx-auto text-royal" />
             <h1 className="mt-3 text-2xl font-extrabold">Daily challenge</h1>
             <p className="mx-auto mt-2 max-w-md text-sm text-slate-500">{state.reason ?? "There aren't enough questions for your grade yet. Your teachers are adding more — check back soon!"}</p>
             <Link href="/student" className="mt-5 inline-block rounded-xl bg-navy px-5 py-3 text-sm font-bold text-white">Back to dashboard</Link>
@@ -114,7 +114,7 @@ export default function ChallengePage() {
           /* Playing */
           <motion.section key={q.index} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
             <div className="flex items-center justify-between gap-3">
-              <p className="text-xs font-bold uppercase tracking-[.16em] text-royal">Question {q.index + 1} of {q.total} · {q.subject}</p>
+              <p className="text-sm font-semibold text-royal">Question {q.index + 1} of {q.total} · {q.subject}</p>
               <span className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm font-extrabold tabular-nums ${left <= 10 ? "bg-red-50 text-red-600" : "bg-slate-100 text-navy"}`}><Timer size={14} />{Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}</span>
             </div>
             <div className="mt-3 flex gap-1.5">{Array.from({ length: q.total }, (_, i) => {
@@ -128,7 +128,7 @@ export default function ChallengePage() {
                 const isRight = feedback && i === feedback.correctAnswer, isWrongPick = feedback && i === feedback.choice && !feedback.correct;
                 return (
                   <button key={i} type="button" disabled={!!feedback || busy} onClick={() => submit(i)}
-                    className={`flex items-center gap-3 rounded-xl border-2 p-4 text-left text-sm font-semibold transition ${isRight ? "border-green-400 bg-green-50" : isWrongPick ? "border-red-300 bg-red-50" : feedback ? "border-slate-200 opacity-60" : "border-slate-200 hover:-translate-y-0.5 hover:border-royal hover:bg-blue-50/50"}`}>
+                    className={`flex items-center gap-3 rounded-xl border-2 p-4 text-left text-sm font-semibold transition ${isRight ? "border-green-400 bg-green-50" : isWrongPick ? "border-red-300 bg-red-50" : feedback ? "border-slate-200 opacity-60" : "border-slate-200 hover:border-royal hover:bg-blue-50/50"}`}>
                     {q.type === "truefalse" ? <span className="block w-full py-2 text-center text-lg font-extrabold">{choice}</span>
                       : <><span className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg text-xs font-extrabold ${isRight ? "bg-green-500 text-white" : isWrongPick ? "bg-red-500 text-white" : "bg-slate-100 text-slate-600"}`}>{letter(i)}</span><span className="min-w-0 flex-1"><RichText text={choice} compact /></span></>}
                     {isRight && <CheckCircle2 size={18} className="shrink-0 text-green-600" />}{isWrongPick && <XCircle size={18} className="shrink-0 text-red-500" />}
@@ -139,8 +139,8 @@ export default function ChallengePage() {
             <AnimatePresence>
               {feedback && (
                 <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className={`mt-6 flex flex-wrap items-center gap-3 rounded-2xl p-4 ${feedback.correct ? "bg-green-50" : "bg-amber-50"}`}>
-                  <p className="flex-1 font-bold">{feedback.correct ? `Correct! +${feedback.points} points ${feedback.points >= 140 ? "⚡ lightning fast!" : ""}` : feedback.timedOut ? "⏰ Time's up — 0 points" : "Not this time — 0 points"}</p>
-                  <button type="button" onClick={next} autoFocus className="rounded-xl bg-navy px-5 py-2.5 text-sm font-bold text-white hover:bg-royal">{q.index + 1 < q.total ? "Next question →" : "See my result 🏁"}</button>
+                  <p className="flex-1 font-bold">{feedback.correct ? `Correct. +${feedback.points} points${feedback.points >= 140 ? " (fast answer)" : ""}` : feedback.timedOut ? "Time's up. 0 points." : "Wrong answer. 0 points."}</p>
+                  <button type="button" onClick={next} autoFocus className="rounded-xl bg-navy px-5 py-2.5 text-sm font-bold text-white hover:bg-royal">{q.index + 1 < q.total ? "Next question" : "See my result"}</button>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -149,8 +149,8 @@ export default function ChallengePage() {
         ) : run?.finished ? (
           /* Finished */
           <motion.section initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="overflow-hidden rounded-3xl border border-slate-200 bg-white">
-            <div className="relative bg-gradient-to-br from-navy via-[#12306b] to-royal p-8 text-center text-white">
-              <p className="text-5xl">{state.board.me && state.board.me.rank <= 3 ? MEDAL[state.board.me.rank] : "🏁"}</p>
+            <div className="relative bg-navy p-8 text-center text-white">
+              {state.board.me ? <RankBadge rank={state.board.me.rank} size="lg" /> : <Trophy size={40} className="mx-auto text-gold" />}
               <h1 className="mt-2 text-3xl font-extrabold">{run.score} points</h1>
               <p className="mt-1 text-white/75">{run.correct} of {run.total} correct{state.board.me ? ` · you're #${state.board.me.rank} of ${state.board.players} in ${state.grade} today` : ""}</p>
               <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-gold px-4 py-1.5 text-sm font-extrabold text-navy"><Coins size={16} /> +{run.coins} coins</p>
@@ -161,16 +161,16 @@ export default function ChallengePage() {
         ) : (
           /* Intro */
           <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white">
-            <div className="bg-gradient-to-br from-royal to-navy p-8 text-white">
-              <p className="text-xs font-bold uppercase tracking-[.16em] text-gold">{state.grade} · today</p>
-              <h1 className="mt-2 text-3xl font-extrabold">⚡ Daily challenge</h1>
+            <div className="bg-royal p-8 text-white">
+              <p className="text-sm font-semibold text-gold">{state.grade} · today</p>
+              <h1 className="mt-2 text-3xl font-extrabold">Daily challenge</h1>
               <p className="mt-2 max-w-xl text-white/80">The same {state.size} questions for everyone in your class today. One try only — answer fast for bonus points!</p>
               <ul className="mt-5 grid gap-2 text-sm sm:grid-cols-3">
-                {[["🎯", "100 points", "per correct answer"], ["⚡", "+50 speed bonus", "the faster, the more"], ["🪙", "Coins", "15 + 2 per correct answer"]].map(([icon, t, d]) => (
-                  <li key={t} className="rounded-2xl bg-white/10 p-3"><span className="text-xl">{icon}</span><b className="block">{t}</b><span className="text-white/70">{d}</span></li>
+                {([[Target, "100 points", "per correct answer"], [Zap, "Up to 50 more", "for answering quickly"], [Coins, "Coins", "15, plus 2 per correct answer"]] as const).map(([Icon, t, d]) => (
+                  <li key={t} className="rounded-2xl bg-white/10 p-3"><Icon size={20} className="text-gold" /><b className="block">{t}</b><span className="text-white/70">{d}</span></li>
                 ))}
               </ul>
-              <button type="button" disabled={busy} onClick={start} className="btn-shine mt-6 inline-flex items-center gap-2 rounded-2xl bg-gold px-6 py-3.5 text-base font-extrabold text-navy hover:brightness-95 disabled:opacity-60">{busy ? <LoaderCircle size={18} className="animate-spin" /> : <Zap size={18} />} Start the challenge</button>
+              <button type="button" disabled={busy} onClick={start} className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-gold px-6 py-3.5 text-base font-extrabold text-navy hover:brightness-95 disabled:opacity-60">{busy ? <LoaderCircle size={18} className="animate-spin" /> : <Zap size={18} />} Start the challenge</button>
               <p className="mt-2 text-xs text-white/60">The timer starts as soon as you press start. Power-ups can&apos;t be used here — it&apos;s a fair fight.</p>
             </div>
             <Leaderboard board={state.board} />
@@ -188,7 +188,7 @@ function Leaderboard({ board }: { board: Board }) {
       <ol className="mt-3 grid gap-1.5">
         {board.top.map((r) => (
           <li key={r.rank} className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm ${r.me ? "bg-royal/10 ring-1 ring-royal/30" : "bg-slate-50"}`}>
-            <span className="w-7 text-center font-extrabold">{MEDAL[r.rank] || r.rank}</span>
+            <RankBadge rank={r.rank} />
             <Avatar name={r.name} frame={r.frame} size="h-8 w-8 text-xs" />
             <span className="min-w-0 flex-1 truncate font-bold">{r.name}{r.title && <span className="ml-1.5 rounded-full bg-violet-50 px-1.5 py-0.5 text-[10px] font-bold text-violet-700">{r.title}</span>}{r.me && <span className="ml-1 text-xs text-royal">(you)</span>}</span>
             <span className="text-xs text-slate-500">{r.correct}/{r.total}</span>

@@ -17,7 +17,7 @@ export default function SourceFields({ unit, year, onChange, units = [], compact
   const input = `mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 font-normal ${compact ? "py-2 text-sm" : "py-2.5"}`;
   return (
     <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-3.5">
-      <p className="text-xs font-bold uppercase tracking-[.14em] text-slate-500">Question source <span className="font-semibold normal-case tracking-normal text-slate-400">(optional)</span></p>
+      <p className="text-sm font-semibold text-slate-500">Question source <span className="font-semibold normal-case tracking-normal text-slate-400">(optional)</span></p>
       <div className="mt-2 grid gap-3 sm:grid-cols-2">
         <label className="text-sm font-bold">
           <span className="inline-flex items-center gap-1.5"><CalendarDays size={14} className="text-royal" /> Exam year</span>

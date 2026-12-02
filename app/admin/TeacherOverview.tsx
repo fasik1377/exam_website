@@ -27,7 +27,7 @@ export default function TeacherOverview({ data, students, onOpenResults }: { dat
     <div className="grid gap-6">
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {tiles.map((t, i) => (
-          <motion.div key={t.label} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }} className="card-lift rounded-2xl border border-slate-200 bg-white p-5">
+          <motion.div key={t.label} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }} className="transition-colors hover:border-royal/40 rounded-2xl border border-slate-200 bg-white p-5">
             <div className="flex items-start justify-between">
               <span className={`grid h-10 w-10 place-items-center rounded-xl ${t.tint}`}><t.icon size={20} /></span>
               {t.spark && t.spark.length > 0 && <Sparkline values={t.spark} />}

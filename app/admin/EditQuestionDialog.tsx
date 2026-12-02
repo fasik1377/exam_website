@@ -55,7 +55,7 @@ export default function EditQuestionDialog({ question, subject, onClose, onSaved
       <motion.form onSubmit={save} initial={{ opacity: 0, y: 30, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20 }} className="mx-auto my-6 max-w-2xl rounded-3xl bg-white p-6 shadow-2xl sm:p-8">
         <div className="flex justify-between gap-3">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[.16em] text-royal">{subject}</p>
+            <p className="text-sm font-semibold text-royal">{subject}</p>
             <h2 className="mt-1 text-2xl font-extrabold">Edit question</h2>
             {question.answers > 0 && <p className="mt-1 text-xs text-slate-500">Answered {question.answers}× by students. Changing the correct answer re-marks those answers.</p>}
           </div>

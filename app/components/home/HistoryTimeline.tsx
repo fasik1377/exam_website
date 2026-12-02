@@ -23,9 +23,9 @@ export default function HistoryTimeline({ reduce = false }: { reduce?: boolean }
   const event = EVENTS[index];
 
   return (
-    <div className="glass w-56 rounded-2xl p-4 text-white shadow-2xl sm:w-60">
+    <div className="bg-white/10 ring-1 ring-white/15 w-56 rounded-2xl p-4 text-white shadow-2xl sm:w-60">
       <div className="flex items-center justify-between">
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-gold"><Landmark size={14} /> History</span>
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-gold"><Landmark size={14} /> History</span>
         <Stele />
       </div>
       <div className="relative mt-2 h-[6.5rem] overflow-hidden">

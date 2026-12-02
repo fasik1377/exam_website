@@ -62,7 +62,7 @@ export default function HeroQuiz() {
       >
         <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[.16em] text-royal">Try a question</p>
+            <p className="text-[11px] font-semibold text-royal">Try a question</p>
             <AnimatePresence mode="wait">
               <motion.p key={item.subject} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="mt-1 font-bold">
                 {item.subject} · {item.grade}
@@ -78,7 +78,7 @@ export default function HeroQuiz() {
         </div>
 
         <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-slate-100">
-          <motion.div className="h-full rounded-full bg-gradient-to-r from-royal to-gold" animate={{ width: `${((index + (done ? 1 : 0.35)) / SAMPLE.length) * 100}%` }} transition={{ type: "spring", stiffness: 80, damping: 18 }} />
+          <motion.div className="h-full rounded-full bg-royal" animate={{ width: `${((index + (done ? 1 : 0.35)) / SAMPLE.length) * 100}%` }} transition={{ type: "spring", stiffness: 80, damping: 18 }} />
         </div>
 
         <AnimatePresence mode="wait">
@@ -124,7 +124,7 @@ export default function HeroQuiz() {
           {done && (
             <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">
               <div className={`mt-4 rounded-xl p-3 text-sm ${correct ? "bg-green-50 text-green-900" : "bg-amber-50 text-amber-900"}`}>
-                <p className="font-bold">{correct ? "Correct! Great work." : "Not quite — here's why:"}</p>
+                <p className="font-bold">{correct ? "Correct." : "Not quite. Here's why:"}</p>
                 <p className="mt-1 leading-6 opacity-90">{item.tip}</p>
               </div>
               <div className="mt-4 flex items-center justify-between gap-3">
@@ -162,10 +162,6 @@ export default function HeroQuiz() {
           </div>
         )}
       </motion.div>
-
-      {/* Floating accents around the card */}
-      <motion.div aria-hidden animate={reduce ? undefined : { y: [0, -12, 0], rotate: [0, 6, 0] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }} className="pointer-events-none absolute -right-3 -top-6 grid h-14 w-14 place-items-center rounded-2xl bg-gold text-2xl shadow-xl sm:-right-8">✏️</motion.div>
-      <motion.div aria-hidden animate={reduce ? undefined : { y: [0, 10, 0], rotate: [0, -8, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className="pointer-events-none absolute -bottom-6 -left-3 grid h-14 w-14 place-items-center rounded-full bg-royal text-2xl shadow-xl sm:-left-8">📚</motion.div>
     </div>
   );
 }

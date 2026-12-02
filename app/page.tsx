@@ -20,7 +20,7 @@ const STEPS = [
 
 const PLANS = [
   { name: "Monthly", price: "200", period: "month", note: "Flexible monthly access", featured: false },
-  { name: "Yearly", price: "1,000", period: "year", note: "Best value — save over 55%", featured: true },
+  { name: "Yearly", price: "1,000", period: "year", note: "Save over 55%", featured: true },
 ];
 
 const PLAN_FEATURES = ["All Grade 9–12 practice questions", "Full answers and explanations", "Progress tracking", "Teacher chat support"];
@@ -34,10 +34,7 @@ const TEACHER_FEATURES = [
 
 function SectionLabel({ children, tone = "dark" }: { children: React.ReactNode; tone?: "dark" | "light" }) {
   return (
-    <p className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.18em] ${tone === "light" ? "text-gold" : "text-royal"}`}>
-      <span className={`h-px w-6 ${tone === "light" ? "bg-gold" : "bg-royal"}`} />
-      {children}
-    </p>
+    <p className={`text-sm font-semibold ${tone === "light" ? "text-gold" : "text-royal"}`}>{children}</p>
   );
 }
 
@@ -54,9 +51,9 @@ export default function Home() {
       <section id="try" className="relative overflow-hidden bg-white">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-5 py-20 lg:grid-cols-[.9fr_1.1fr] lg:px-8 lg:py-24">
           <Reveal className="min-w-0">
-            <SectionLabel>Try it now — no account needed</SectionLabel>
+            <SectionLabel>Try it now, no account needed</SectionLabel>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Answer a question from every subject.</h2>
-            <p className="mt-4 max-w-md leading-7 text-slate-500">From Geography, History and Economics to Physics and Scholastic Aptitude — test yourself, build a streak, and see the explanation behind every answer.</p>
+            <p className="mt-4 max-w-md leading-7 text-slate-500">From Geography, History and Economics to Physics and Scholastic Aptitude. Test yourself, build a streak, and see the explanation behind every answer.</p>
             <ul className="mt-6 grid gap-3 text-sm font-semibold text-slate-600">
               {["Instant right-or-wrong feedback", "A short explanation for every answer", "Questions from both Natural and Social Science"].map((t) => (
                 <li key={t} className="flex items-center gap-2"><CheckCircle2 size={17} className="text-royal" />{t}</li>
@@ -64,8 +61,7 @@ export default function Home() {
             </ul>
           </Reveal>
           <Reveal delay={0.1} className="min-w-0">
-            <div className="relative rounded-[2rem] bg-gradient-to-br from-navy to-royal px-5 py-12 sm:px-12">
-              <div className="bg-grid absolute inset-0 rounded-[2rem]" />
+            <div className="relative rounded-[2rem] bg-navy px-5 py-12 sm:px-12">
               <HeroQuiz />
             </div>
           </Reveal>
@@ -74,7 +70,6 @@ export default function Home() {
 
       {/* Grades & subjects */}
       <section id="grades" className="relative">
-        <div className="bg-dots pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,#000,transparent_70%)]" />
         <div className="relative mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-24">
           <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -96,14 +91,12 @@ export default function Home() {
             <p className="mt-4 leading-7 text-slate-500">A simple routine that turns daily practice into real confidence.</p>
           </Reveal>
           <div className="relative mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-            <div className="pointer-events-none absolute left-[12%] right-[12%] top-8 hidden h-0.5 bg-gradient-to-r from-royal/0 via-royal/30 to-gold/0 lg:block" />
             {STEPS.map((step, i) => {
               const Icon = step.icon;
               return (
                 <Reveal key={step.title} delay={i * 0.12} className="relative text-center">
-                  <div className="relative mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-navy text-gold shadow-lg shadow-navy/20 transition-transform duration-300 hover:-translate-y-1 hover:rotate-6">
-                    <Icon size={26} />
-                    <span className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center rounded-full bg-gold text-xs font-extrabold text-navy">{i + 1}</span>
+                  <div className="mx-auto grid h-14 w-14 place-items-center rounded-xl bg-navy text-gold">
+                    <Icon size={24} />
                   </div>
                   <h3 className="mt-5 font-bold">{step.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-500">{step.text}</p>
@@ -116,7 +109,6 @@ export default function Home() {
 
       {/* Subscriptions */}
       <section id="subscriptions" className="relative overflow-hidden">
-        <div className="blob -right-32 -top-32 h-96 w-96 bg-gold/15" />
         <div className="relative mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:px-8 lg:py-24">
           <Reveal>
             <SectionLabel>Simple subscription</SectionLabel>
@@ -129,7 +121,7 @@ export default function Home() {
           <div className="grid gap-5 sm:grid-cols-2">
             {PLANS.map((plan, i) => (
               <Reveal key={plan.name} delay={i * 0.12}>
-                <article className={`card-lift relative h-full rounded-3xl p-[1.5px] ${plan.featured ? "bg-gradient-to-br from-gold via-royal to-navy" : "bg-slate-200"}`}>
+                <article className={`transition-colors hover:border-royal/40 relative h-full rounded-3xl p-[1.5px] ${plan.featured ? "bg-gold" : "bg-slate-200"}`}>
                   <div className={`flex h-full flex-col rounded-[calc(1.5rem-1.5px)] p-6 ${plan.featured ? "bg-navy text-white" : "bg-white"}`}>
                     <div className="flex items-start justify-between gap-3">
                       <div>
@@ -142,7 +134,7 @@ export default function Home() {
                     <ul className={`mt-6 flex-1 space-y-3 text-sm ${plan.featured ? "text-white/80" : "text-slate-600"}`}>
                       {PLAN_FEATURES.map((feature) => <li key={feature} className="flex gap-2"><CheckCircle2 size={17} className={`shrink-0 ${plan.featured ? "text-gold" : "text-royal"}`} />{feature}</li>)}
                     </ul>
-                    <Link href={`/signup?plan=${plan.name.toLowerCase()}`} className={`btn-shine mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold ${plan.featured ? "bg-gold text-navy" : "bg-navy text-white hover:bg-royal"}`}>
+                    <Link href={`/signup?plan=${plan.name.toLowerCase()}`} className={` mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold ${plan.featured ? "bg-gold text-navy" : "bg-navy text-white hover:bg-royal"}`}>
                       Choose {plan.name} <CreditCard size={17} />
                     </Link>
                   </div>
@@ -157,12 +149,11 @@ export default function Home() {
       <section id="support" className="mx-auto max-w-7xl px-5 pb-20 lg:px-8 lg:pb-24">
         <Reveal>
           <div className="relative grid gap-10 overflow-hidden rounded-[2rem] bg-navy p-7 text-white lg:grid-cols-2 lg:items-center lg:p-12">
-            <div className="blob -left-20 -top-20 h-72 w-72 bg-royal/40" />
             <div className="relative">
               <SectionLabel tone="light">Student support</SectionLabel>
               <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Stuck on a question? Ask a teacher.</h2>
-              <p className="mt-4 max-w-md leading-7 text-white/70">Message a subject teacher for help with a question, an explanation, or a study plan — and get answers in plain language.</p>
-              <Link href="/chat" className="btn-shine mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-navy"><MessageCircle size={18} /> Chat with a teacher</Link>
+              <p className="mt-4 max-w-md leading-7 text-white/70">Message a subject teacher for help with a question, an explanation, or a study plan, and get answers in plain language.</p>
+              <Link href="/chat" className="mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-navy"><MessageCircle size={18} /> Chat with a teacher</Link>
             </div>
             <div className="relative"><SupportChat /></div>
           </div>
@@ -175,16 +166,16 @@ export default function Home() {
           <Reveal>
             <SectionLabel>For teachers & schools</SectionLabel>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Everything teachers need to support students.</h2>
-            <p className="mt-4 max-w-lg leading-7 text-slate-500">Publish questions with answers and explanations, review student activity, and respond to students — all from one secure portal.</p>
+            <p className="mt-4 max-w-lg leading-7 text-slate-500">Publish questions with answers and explanations, review student activity, and respond to students, all from one secure portal.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/admin/login" className="btn-shine inline-flex items-center gap-2 rounded-xl bg-navy px-5 py-3 text-sm font-bold text-white hover:bg-royal">Teacher login <ArrowRight size={17} /></Link>
+              <Link href="/admin/login" className="inline-flex items-center gap-2 rounded-xl bg-navy px-5 py-3 text-sm font-bold text-white hover:bg-royal">Teacher login <ArrowRight size={17} /></Link>
               <Link href="/super-admin/login" className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-5 py-3 text-sm font-bold hover:border-royal">Platform admin</Link>
             </div>
           </Reveal>
           <div className="grid gap-4 sm:grid-cols-2">
             {TEACHER_FEATURES.map(({ title, icon: Icon }, i) => (
               <Reveal key={title} delay={i * 0.08}>
-                <div className="card-lift group h-full rounded-2xl border border-slate-200 bg-[#f7f9fc] p-6">
+                <div className="transition-colors hover:border-royal/40 group h-full rounded-2xl border border-slate-200 bg-[#f7f9fc] p-6">
                   <span className="grid h-11 w-11 place-items-center rounded-xl bg-white text-royal shadow-sm transition-colors group-hover:bg-royal group-hover:text-white"><Icon size={22} /></span>
                   <p className="mt-5 font-bold">{title}</p>
                 </div>

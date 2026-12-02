@@ -50,11 +50,11 @@ export default function SubjectsSection({ onToast }: { onToast: (ok: boolean, te
     <div className="mt-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[.16em] text-royal">Curriculum</p>
+          <p className="text-sm font-semibold text-royal">Curriculum</p>
           <h1 className="mt-1 text-3xl font-extrabold tracking-tight">Subjects</h1>
           <p className="mt-1 text-sm text-slate-500">{rows ? `${visible} active subject${visible === 1 ? "" : "s"}` : "Loading…"} · changes appear on sign-up, practice pages, question forms and chat rooms right away.</p>
         </div>
-        <button onClick={() => setDraft({ ...EMPTY })} className="btn-shine inline-flex items-center gap-2 rounded-xl bg-navy px-5 py-3 text-sm font-bold text-white hover:bg-royal"><Plus size={17} /> Add subject</button>
+        <button onClick={() => setDraft({ ...EMPTY })} className="inline-flex items-center gap-2 rounded-xl bg-navy px-5 py-3 text-sm font-bold text-white hover:bg-royal"><Plus size={17} /> Add subject</button>
       </div>
       {error && <p className="mt-4 rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-700">{error}</p>}
 

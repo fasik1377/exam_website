@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 const MESSAGES = [
   { from: "teacher", text: "Hello! Which part of the question would you like me to explain?" },
   { from: "student", text: "How do I solve 2(x + 4) = 18?" },
-  { from: "teacher", text: "Divide both sides by 2 first: x + 4 = 9. Then subtract 4 — so x = 5. 🎉" },
+  { from: "teacher", text: "Divide both sides by 2 first: x + 4 = 9. Then subtract 4, so x = 5." },
 ];
 
 /** A chat preview that "types" its messages one by one when scrolled into view. */
@@ -25,7 +25,7 @@ export default function SupportChat() {
   const nextFrom = MESSAGES[shown]?.from;
 
   return (
-    <div ref={ref} className="glass rounded-2xl p-5">
+    <div ref={ref} className="bg-white/10 ring-1 ring-white/15 rounded-2xl p-5">
       <div className="flex items-center gap-3 border-b border-white/10 pb-4">
         <span className="relative grid h-11 w-11 place-items-center rounded-full bg-gold font-extrabold text-navy">
           T<span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-navy bg-green-400" />

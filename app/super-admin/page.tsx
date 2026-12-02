@@ -1,9 +1,6 @@
 "use client";
 import { AnimatePresence, animate, motion } from "framer-motion";
-import {
-  AlertTriangle, ArrowLeft, BookOpen, Crown, Globe, Check, CheckCircle2, ClipboardCheck, Clock3, GraduationCap, LayoutDashboard, LoaderCircle,
-  CreditCard, KeyRound, Library, Mail, MessageCircle, Trash2, RefreshCw, Search, Send, ShieldCheck, Ban, Sparkles, Target, UserPlus, Users, X, type LucideIcon,
-} from "lucide-react";
+import { AlertTriangle, ArrowLeft, Ban, BookOpen, Check, CheckCircle2, ClipboardCheck, Clock3, CreditCard, Crown, FileQuestion, Globe, GraduationCap, KeyRound, LayoutDashboard, Library, LoaderCircle, Mail, MessageCircle, RefreshCw, Search, Send, ShieldCheck, Target, Trash2, UserPlus, Users, X, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
@@ -161,7 +158,6 @@ function SuperAdmin() {
     <div className="min-h-screen bg-[#f3f6fb] text-navy lg:grid lg:grid-cols-[16rem_1fr]">
       {/* Sidebar */}
       <aside className="sticky top-0 hidden h-screen flex-col overflow-hidden bg-navy p-5 text-white lg:flex">
-        <div className="blob -left-20 -top-20 h-60 w-60 bg-royal/40" />
         <div className="relative"><Brand tone="light" size="sm" subtitle="Platform admin" /></div>
         <nav className="relative mt-10 grid gap-1">
           {nav.map((item) => <NavButton key={item.id} item={item} active={section === item.id} onClick={() => setSection(item.id)} />)}
@@ -278,30 +274,29 @@ function OverviewSection({ name, users, overview, pending, busy, onDecide, goTo,
     { label: "Awaiting approval", value: pending.length, icon: Clock3, tint: "bg-amber-50 text-amber-600", highlight: pending.length > 0, note: pending.length ? "Needs your review" : "All reviewed" },
     { label: "Active students", value: count((u) => u.role === "student" && u.status === "active"), icon: GraduationCap, tint: "bg-sky-50 text-sky-600", spark: overview?.signupsByRole.map((d) => d.students), note: "New sign-ups trend" },
     { label: "Active teachers", value: count((u) => u.role === "admin" && u.status === "active"), icon: BookOpen, tint: "bg-orange-50 text-orange-600", spark: overview?.signupsByRole.map((d) => d.teachers), color: SERIES.orange, note: "New sign-ups trend" },
-    { label: "Questions published", value: overview?.questionCount ?? 0, icon: Sparkles, tint: "bg-violet-50 text-violet-600", spark: spark(overview?.questionsPerDay), note: `+${sum(overview?.questionsPerDay)} in 14 days` },
+    { label: "Questions published", value: overview?.questionCount ?? 0, icon: FileQuestion, tint: "bg-violet-50 text-violet-600", spark: spark(overview?.questionsPerDay), note: `+${sum(overview?.questionsPerDay)} in 14 days` },
     { label: "Practice answers", value: overview?.attemptTotal ?? 0, icon: Target, tint: "bg-emerald-50 text-emerald-600", spark: spark(overview?.attempts), note: `+${sum(overview?.attempts)} in 14 days` },
   ];
 
   return (
     <div className="mt-5 grid gap-6">
       {/* Welcome banner */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy via-[#12306b] to-royal p-6 text-white sm:p-8">
-        <div className="bg-grid absolute inset-0" />
+      <section className="relative overflow-hidden rounded-3xl bg-navy p-6 text-white sm:p-8">
         <Orbits />
         <div className="relative flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-xl">
-            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.18em] text-gold">
+            <p className="inline-flex items-center gap-2 text-sm font-semibold text-gold">
               <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-green-400" /></span>
               Live overview{updatedAt && <span className="font-semibold normal-case tracking-normal text-white/60">· updated {updatedAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>}
             </p>
-            <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{hydrated ? greeting() : "Welcome"}{name ? `, ${name}` : ""} 👋</h1>
+            <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{hydrated ? greeting() : "Welcome"}{name ? `, ${name}` : ""}</h1>
             <p className="mt-3 leading-7 text-white/75">
               {pending.length
                 ? <>You have <span className="font-extrabold text-gold">{pending.length} {pending.length === 1 ? "registration" : "registrations"}</span> waiting for approval.</>
                 : "Every registration has been reviewed. Nice work!"}
             </p>
             {pending.length > 0 && (
-              <motion.button whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }} onClick={() => goTo("approvals")} className="btn-shine mt-5 inline-flex items-center gap-2 rounded-xl bg-gold px-5 py-3 text-sm font-bold text-navy shadow-lg shadow-gold/20">
+              <motion.button whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }} onClick={() => goTo("approvals")} className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gold px-5 py-3 text-sm font-bold text-navy">
                 <ClipboardCheck size={17} /> Review approvals
               </motion.button>
             )}
@@ -312,7 +307,7 @@ function OverviewSection({ name, users, overview, pending, busy, onDecide, goTo,
               { label: "Conversations", value: overview?.chat.conversations ?? 0 },
               { label: "Messages", value: overview?.chat.messages ?? 0 },
             ].map((s) => (
-              <div key={s.label} className="glass min-w-24 rounded-2xl px-4 py-3">
+              <div key={s.label} className="bg-white/10 ring-1 ring-white/15 min-w-24 rounded-2xl px-4 py-3">
                 <p className="text-2xl font-extrabold tabular-nums">{s.value}</p>
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-white/60">{s.label}</p>
               </div>
@@ -324,7 +319,7 @@ function OverviewSection({ name, users, overview, pending, busy, onDecide, goTo,
       {/* KPIs with 14-day sparklines */}
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3 2xl:grid-cols-6">
         {kpis.map((kpi, i) => (
-          <motion.div key={kpi.label} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }} className={`card-lift relative overflow-hidden rounded-2xl border bg-white p-5 ${kpi.highlight ? "border-gold/60" : "border-slate-200"}`}>
+          <motion.div key={kpi.label} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }} className={`transition-colors hover:border-royal/40 relative overflow-hidden rounded-2xl border bg-white p-5 ${kpi.highlight ? "border-gold/60" : "border-slate-200"}`}>
             {kpi.highlight && <span className="absolute right-4 top-4 flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-75" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-gold" /></span>}
             <div className="flex items-start justify-between gap-2">
               <span className={`grid h-10 w-10 place-items-center rounded-xl ${kpi.tint}`}><kpi.icon size={20} /></span>
@@ -424,7 +419,7 @@ function OverviewSection({ name, users, overview, pending, busy, onDecide, goTo,
                 const pct = s.total ? Math.round((s.correct / s.total) * 100) : 0;
                 return (
                   <motion.li key={s.name + i} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.06 }} className="flex items-center gap-3 rounded-2xl border border-slate-100 p-3">
-                    <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-extrabold ${i === 0 ? "bg-gold text-navy" : i === 1 ? "bg-slate-200 text-navy" : i === 2 ? "bg-orange-200 text-orange-900" : "bg-slate-100 text-slate-500"}`}>{i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1}</span>
+                    <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-extrabold ${i === 0 ? "bg-gold text-navy" : i === 1 ? "bg-slate-200 text-navy" : i === 2 ? "bg-orange-200 text-orange-900" : "bg-slate-100 text-slate-500"}`}>{i + 1}</span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-bold">{s.name}</span>
                       <span className="text-xs text-slate-500">{s.total} answers · {pct}% correct</span>
@@ -517,7 +512,7 @@ function TeachersBySubject({ users }: { users: Account[] }) {
             {g.active.length ? (
               <div className="flex -space-x-2">
                 {g.active.slice(0, 5).map((t) => (
-                  <span key={t.id} title={t.name} className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-orange-500 to-amber-400 text-xs font-extrabold text-white ring-2 ring-white">{t.name.charAt(0).toUpperCase()}</span>
+                  <span key={t.id} title={t.name} className="grid h-8 w-8 place-items-center rounded-full bg-orange-500 text-xs font-extrabold text-white ring-2 ring-white">{t.name.charAt(0).toUpperCase()}</span>
                 ))}
                 {g.active.length > 5 && <span className="grid h-8 w-8 place-items-center rounded-full bg-slate-200 text-[10px] font-bold ring-2 ring-white">+{g.active.length - 5}</span>}
               </div>
@@ -580,7 +575,7 @@ function ApprovalsSection({ pending, busy, onDecide }: { pending: Account[]; bus
     <div className="mt-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[.16em] text-royal">Registration requests</p>
+          <p className="text-sm font-semibold text-royal">Registration requests</p>
           <h1 className="mt-1 text-3xl font-extrabold tracking-tight">Approvals</h1>
           <p className="mt-1 text-sm text-slate-500">New students and teachers can sign in only after you approve them.</p>
         </div>
@@ -623,9 +618,9 @@ function ApprovalCard({ user, busy, onDecide }: { user: Account; busy: boolean; 
   const teacher = user.role === "admin";
   return (
     <motion.article layout initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }} className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <span className={`absolute inset-x-0 top-0 h-1 ${teacher ? "bg-gradient-to-r from-orange-400 to-gold" : "bg-gradient-to-r from-royal to-sky-400"}`} />
+      <span className={`absolute inset-x-0 top-0 h-1 ${teacher ? "bg-orange-400" : "bg-royal"}`} />
       <div className="flex items-start gap-3">
-        <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-lg font-extrabold text-white ${teacher ? "bg-gradient-to-br from-orange-500 to-amber-400" : "bg-gradient-to-br from-royal to-sky-500"}`}>{user.name.charAt(0).toUpperCase()}</span>
+        <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-lg font-extrabold text-white ${teacher ? "bg-orange-500" : "bg-royal"}`}>{user.name.charAt(0).toUpperCase()}</span>
         <div className="min-w-0 flex-1">
           <p className="truncate font-bold">{user.name}</p>
           <p className="truncate text-xs text-slate-500">{user.email}</p>
@@ -672,7 +667,7 @@ function UsersSection({ users, me, busy, onDecide, onSubject, onPassword, onDele
 
   return (
     <div className="mt-5">
-      <p className="text-xs font-bold uppercase tracking-[.16em] text-royal">Directory</p>
+      <p className="text-sm font-semibold text-royal">Directory</p>
       <h1 className="mt-1 text-3xl font-extrabold tracking-tight">Users</h1>
 
       <div className="mt-5 flex flex-wrap gap-2">
@@ -886,7 +881,7 @@ function StaffSection({ onCreated, onError }: { onCreated: (text: string) => voi
           </label>
         )}
         <Input label="Temporary password (8+ characters)" type="password" required minLength={8} value={form.password} onChange={(v) => setForm({ ...form, password: v })} />
-        <button disabled={loading} className="btn-shine mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3.5 font-bold text-white hover:bg-royal disabled:opacity-60">
+        <button disabled={loading} className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3.5 font-bold text-white hover:bg-royal disabled:opacity-60">
           {loading ? <LoaderCircle size={18} className="animate-spin" /> : <UserPlus size={18} />} Create account
         </button>
       </form>

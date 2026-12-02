@@ -27,7 +27,7 @@ function Page() {
         </div>
       </header>
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-5">
-        <p className="text-xs font-bold uppercase tracking-[.16em] text-royal">{subject || "Web development"}</p>
+        <p className="text-sm font-semibold text-royal">{subject || "Web development"}</p>
         <h1 className="mt-1 text-2xl font-extrabold sm:text-3xl">Try it yourself</h1>
         <p className="mt-1 max-w-2xl text-sm text-slate-500">Write HTML, CSS and JavaScript and see the result straight away. Your work is saved in this browser. Pick an example to get started.</p>
         <div className="mt-5"><Editor storageKey={subject ? `page:${subject}` : "page"} title={subject ? `${subject} playground` : "Code playground"} /></div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { BookMarked, CalendarDays, CheckCircle2, ChevronRight, CircleCheckBig, ClipboardList, Clock3, Eye, Flame, GraduationCap, LayoutDashboard, Lock, MessageCircle, RotateCcw, Sparkles, Trophy, X, XCircle, Zap } from "lucide-react";
+import { BookMarked, CalendarDays, CheckCircle2, ChevronRight, CircleCheckBig, ClipboardList, Clock3, Eye, Flame, GraduationCap, LayoutDashboard, Lightbulb, Lock, MessageCircle, RotateCcw, Scissors, Timer, Trophy, X, XCircle, Zap } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import AccountMenu from "@/app/components/AccountMenu";
@@ -219,7 +219,7 @@ function Exam() {
       <motion.section initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="relative rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[.16em] text-royal">{grade} · {subject}</p>
+            <p className="text-sm font-semibold text-royal">{grade} · {subject}</p>
             <h1 className="mt-2 text-2xl font-bold">Practice mode</h1>
             <p className="mt-1 text-sm text-slate-500">Question <b className="text-navy">{Math.min(index + 1, total)}</b> of {total} · {duration >= 60 ? `${duration / 60} min` : `${duration} s`} per question</p>
             {reveal && combo >= 2 && <p className="mt-2 inline-flex items-center gap-1 rounded-full bg-orange-50 px-2.5 py-1 text-xs font-extrabold text-orange-600"><Flame size={13} />{combo} in a row!</p>}
@@ -243,14 +243,14 @@ function Exam() {
 
         {reveal && saves && !locked && question && (
           <div className="mt-4 flex flex-wrap items-center gap-2">
-            {([["fifty", "✂️", "50 / 50"], ["time", "⏱️", "+30 sec"]] as const).map(([id, icon, label]) => {
+            {([["fifty", Scissors, "50 / 50"], ["time", Timer, "+30 sec"]] as const).map(([id, Icon, label]) => {
               const count = powerups?.[id] ?? 0;
               const used = id === "fifty" ? Boolean(removed[index]) : Boolean(boosted[index]);
               const disabled = !count || used || Boolean(result) || usingPower !== null || (id === "fifty" && question.type === "truefalse");
               return (
                 <button key={id} type="button" disabled={disabled} onClick={() => applyPowerup(id)} title={count ? `Use one (${count} left)` : "Buy power-ups in the shop on your dashboard"}
                   className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition ${used ? "border-green-300 bg-green-50 text-green-700" : "border-slate-200 bg-white hover:border-royal disabled:opacity-40"}`}>
-                  <span>{icon}</span>{label}<span className="rounded-full bg-slate-100 px-1.5 text-[10px] text-slate-600">×{count}</span>
+                  <Icon size={14} />{label}<span className="rounded-full bg-slate-100 px-1.5 text-[10px] text-slate-600">×{count}</span>
                 </button>
               );
             })}
@@ -272,7 +272,7 @@ function Exam() {
               if (removed[index]?.includes(i) && selected === null) return <div key={`${choice}-${i}`} className="rounded-xl border-2 border-dashed border-slate-200 p-4 text-sm text-slate-300 line-through">{String.fromCharCode(65 + i)}. removed by 50/50</div>;
               const isAnswer = i === question.answer;
               const state = selected === null ? "idle" : !reveal ? (selected === i ? "chosen" : "dim") : isAnswer ? "right" : selected === i ? "wrong" : "dim";
-              const style = { idle: "border-slate-200 hover:-translate-y-0.5 hover:border-royal hover:bg-blue-50/50", chosen: "border-navy bg-navy/5 text-navy", right: "border-green-400 bg-green-50 text-green-800", wrong: "border-red-300 bg-red-50 text-red-700", dim: "border-slate-200 opacity-60" }[state];
+              const style = { idle: "border-slate-200 hover:border-royal hover:bg-blue-50/50", chosen: "border-navy bg-navy/5 text-navy", right: "border-green-400 bg-green-50 text-green-800", wrong: "border-red-300 bg-red-50 text-red-700", dim: "border-slate-200 opacity-60" }[state];
               return <motion.button key={`${choice}-${i}`} disabled={selected !== null || timeLeft === 0} onClick={() => answer(i)} animate={state === "wrong" ? { x: [0, -6, 6, -4, 4, 0] } : state === "right" && selected === i ? { scale: [1, 1.03, 1] } : {}} transition={{ duration: 0.4 }} className={`flex items-center gap-3 rounded-xl border-2 p-4 text-left text-sm font-semibold transition-colors ${style}`}>
                 {question.type === "truefalse" ? <span className="block w-full py-2 text-center text-lg font-extrabold">{choice}</span> : <><span className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg text-xs font-extrabold ${state === "right" ? "bg-green-500 text-white" : state === "wrong" ? "bg-red-500 text-white" : state === "chosen" ? "bg-navy text-white" : "bg-slate-100 text-slate-600"}`}>{String.fromCharCode(65 + i)}</span><span className="min-w-0 flex-1"><RichText text={choice} compact /></span></>}
                 {state === "right" && <CheckCircle2 className="shrink-0 text-green-600" size={18} />}{state === "wrong" && <XCircle className="shrink-0 text-red-500" size={18} />}{state === "chosen" && <CircleCheckBig className="shrink-0 text-navy" size={18} />}
@@ -281,17 +281,17 @@ function Exam() {
           </motion.div></AnimatePresence>
 
           {result && !reveal && <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className={`mt-6 rounded-2xl p-4 text-sm font-semibold ${result.timedOut ? "bg-amber-50 text-amber-800" : "bg-slate-50 text-slate-600"}`}>
-            {result.timedOut ? "⏰ Time is up — this one counts as unanswered." : "Answer saved."} You&apos;ll see the correct answers and explanations when you finish.
+            {result.timedOut ? "Time is up. This one counts as unanswered." : "Answer saved."} You&apos;ll see the correct answers and explanations when you finish.
           </motion.p>}
           {result && reveal && <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={`mt-6 rounded-2xl p-5 ${result.correct ? "bg-green-50" : result.timedOut ? "bg-amber-50" : "bg-red-50/70"}`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-bold">{result.correct ? "Correct — well done! 🎉" : result.timedOut ? "⏰ Time is up — this one counts as unanswered." : "Not quite. Review the explanation."}</p>
+              <p className="font-bold">{result.correct ? "Correct." : result.timedOut ? "Time is up. This one counts as unanswered." : "Not quite. Read the explanation."}</p>
               <span className={`rounded-full px-2.5 py-1 text-xs font-extrabold ${result.xp ? "bg-violet-100 text-violet-700" : "bg-slate-100 text-slate-500"}`}>+{result.xp} XP</span>
-              {!!result.coins && <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-extrabold text-amber-700">+{result.coins} 🪙</span>}
+              {!!result.coins && <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-extrabold text-amber-700">+{result.coins} coin{result.coins === 1 ? "" : "s"}</span>}
             </div>
             {!result.correct && <div className="mt-1 text-sm text-slate-600">Correct answer: <b><AnswerText q={question} i={question.answer} /></b></div>}
             <div className="mt-2 text-sm leading-6 text-slate-600">{requiresSubscription ? "Subscribe to view the full teacher explanation." : question.explanation ? <RichText text={question.explanation} /> : "No explanation was provided for this question."}</div>
-            <button onClick={() => requiresSubscription && setShowSubscribe(true)} className="mt-3 inline-flex items-center gap-2 text-xs font-bold text-royal hover:underline"><Sparkles size={14} />Explanation by {question.teacher}</button>
+            <button onClick={() => requiresSubscription && setShowSubscribe(true)} className="mt-3 inline-flex items-center gap-2 text-xs font-bold text-royal hover:underline"><Lightbulb size={14} />Explanation by {question.teacher}</button>
             {user && <Link href={`/chat?subject=${encodeURIComponent(subject)}`} className="ml-4 inline-flex items-center gap-1.5 text-xs font-bold text-navy hover:underline"><MessageCircle size={14} />Ask a {subject} teacher</Link>}
           </motion.div>}
 
@@ -316,7 +316,7 @@ function Exam() {
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[60] overflow-y-auto bg-navy/60 p-2 backdrop-blur-sm sm:p-4" role="dialog" aria-label="Code playground">
           <motion.div initial={{ y: 24, scale: 0.98 }} animate={{ y: 0, scale: 1 }} exit={{ y: 24, scale: 0.98 }} className="mx-auto max-w-7xl">
             <div className="mb-2 flex items-center justify-between gap-2 px-1 text-sm font-semibold text-white">
-              <span>Question {Math.min(index + 1, total)} of {total}{!result && !locked ? ` · ⏱ ${clock(timeLeft)} left` : ""}</span>
+              <span>Question {Math.min(index + 1, total)} of {total}{!result && !locked ? `, ${clock(timeLeft)} left` : ""}</span>
               <button type="button" onClick={() => setCoding(null)} className="rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-navy hover:bg-gold">Back to the question</button>
             </div>
             <Playground key={coding.n} storageKey={`exam:${subject}`} initial={coding.initial} title={`${subject} · try it yourself`} onClose={() => setCoding(null)} />
@@ -354,8 +354,8 @@ function XpPop({ result }: { result?: Result }) {
       {result && result.xp > 0 && (
         <motion.div initial={{ opacity: 0, y: 10, scale: 0.8 }} animate={{ opacity: [0, 1, 1, 0], y: -40, scale: 1 }} transition={{ duration: 1.6 }} className="pointer-events-none absolute right-8 top-60 text-right">
           <p className="text-2xl font-extrabold text-violet-600">+{result.xp} XP</p>
-          {!!result.coins && <p className="text-lg font-extrabold text-amber-500">+{result.coins} 🪙</p>}
-          {result.combo >= 3 && result.combo % 3 === 0 && <p className="text-sm font-extrabold text-orange-500">🔥 {result.combo} in a row — bonus!</p>}
+          {!!result.coins && <p className="text-lg font-extrabold text-amber-500">+{result.coins} coin{result.coins === 1 ? "" : "s"}</p>}
+          {result.combo >= 3 && result.combo % 3 === 0 && <p className="text-sm font-extrabold text-orange-500">{result.combo} in a row: bonus</p>}
         </motion.div>
       )}
     </AnimatePresence>
@@ -371,12 +371,12 @@ function ModePicker({ subject, grade, total, available, seconds, onStart }: { su
   ];
   return (
     <motion.section initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-      <p className="text-xs font-bold uppercase tracking-[.16em] text-royal">{grade} · {subject}</p>
+      <p className="text-sm font-semibold text-royal">{grade} · {subject}</p>
       <h1 className="mt-2 text-2xl font-extrabold">How do you want to work?</h1>
       <p className="mt-1 text-sm text-slate-500">{total} question{total === 1 ? "" : "s"}{available < total ? ` (${available} free)` : ""} · {seconds >= 60 ? `${seconds / 60} min` : `${seconds} s`} per question. The timer starts when you choose.</p>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         {options.map((o) => (
-          <button key={o.mode} onClick={() => onStart(o.mode)} className={`card-lift group relative flex flex-col rounded-2xl border-2 p-5 text-left transition hover:border-royal ${last === o.mode ? "border-royal/60 bg-blue-50/40" : "border-slate-200"}`}>
+          <button key={o.mode} onClick={() => onStart(o.mode)} className={`transition-colors hover:border-royal/40 group relative flex flex-col rounded-2xl border-2 p-5 text-left transition hover:border-royal ${last === o.mode ? "border-royal/60 bg-blue-50/40" : "border-slate-200"}`}>
             {last === o.mode && <span className="absolute right-4 top-4 rounded-full bg-royal/10 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-royal">Last used</span>}
             <span className={`grid h-12 w-12 place-items-center rounded-2xl ${o.mode === "exam" ? "bg-navy text-gold" : "bg-green-50 text-green-600"}`}><o.icon size={24} /></span>
             <span className="mt-4 text-lg font-extrabold">{o.title}</span>
@@ -408,17 +408,15 @@ function Summary({ subject, grade, questions, results: byIndex, total, saves, mo
   const pct = results.length ? Math.round((right / results.length) * 100) : 0;
   const xp = results.reduce((s, r) => s + r.xp, 0);
   const best = Math.max(0, ...results.map((r) => r.combo));
-  const verdict = pct >= 80 ? { emoji: "🏆", text: "Outstanding! You're exam-ready in this subject." } : pct >= 60 ? { emoji: "🌟", text: "Great work — a little more practice and you'll master it." } : pct >= 40 ? { emoji: "💪", text: "Good effort! Review the explanations and try again." } : { emoji: "📚", text: "Every expert started here. Read the explanations and have another go." };
+  const verdict = pct >= 80 ? "You are ready for this subject." : pct >= 60 ? "Good result. A little more practice will get you there." : pct >= 40 ? "Read the explanations below, then try again." : "Start with the explanations below, then try again.";
   const r = 54, c = 2 * Math.PI * r;
   return (
     <motion.section initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-      <div className="relative bg-gradient-to-br from-navy via-[#12306b] to-royal p-8 text-center text-white">
-        <div className="bg-grid absolute inset-0" />
+      <div className="relative bg-navy p-8 text-center text-white">
         <div className="relative">
-          <p className="text-xs font-bold uppercase tracking-[.18em] text-gold">{grade} · {subject}</p>
-          <motion.p initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", delay: 0.2 }} className="mt-3 text-5xl">{verdict.emoji}</motion.p>
+          <p className="text-sm font-semibold text-gold">{grade} · {subject}</p>
           <h1 className="mt-2 text-3xl font-extrabold">Session complete</h1>
-          <p className="mt-1 text-white/75">{verdict.text}</p>
+          <p className="mt-1 text-white/75">{verdict}</p>
           <div className="relative mx-auto mt-6 h-36 w-36">
             <svg viewBox="0 0 128 128" className="h-full w-full -rotate-90">
               <circle cx="64" cy="64" r={r} fill="none" stroke="rgba(255,255,255,.15)" strokeWidth="12" />
@@ -436,14 +434,14 @@ function Summary({ subject, grade, questions, results: byIndex, total, saves, mo
           { label: "Left the exam", value: `${report.violations}×`, tint: report.violations ? "text-red-600" : "text-green-600" },
         ] : [
           { label: "XP earned", value: `+${xp}`, tint: "text-violet-600" },
-          { label: "Best streak", value: `${best} 🔥`, tint: "text-orange-600" },
+          { label: "Best streak", value: best, tint: "text-orange-600" },
           { label: "Answered", value: `${results.length}/${total}`, tint: "text-royal" },
           { label: "Timed out", value: timeouts, tint: "text-amber-600" },
         ]).map((s) => <div key={s.label} className="rounded-2xl bg-slate-50 p-4 text-center"><p className={`text-2xl font-extrabold ${s.tint}`}>{s.value}</p><p className="text-xs font-semibold text-slate-500">{s.label}</p></div>)}
       </div>
       {report?.autoSubmitted && (
         <p className="mx-6 mb-3 flex items-center gap-2 rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-700">
-          {report.autoSubmitted === "time" ? "⏰ Time ran out — your exam was submitted automatically." : `🚫 Your exam was submitted automatically because you left the exam ${MAX_VIOLATIONS} times.`}
+          {report.autoSubmitted === "time" ? "Time ran out, so your exam was submitted automatically." : `Your exam was submitted automatically because you left it ${MAX_VIOLATIONS} times.`}
         </p>
       )}
       {!saves && <p className="mx-6 rounded-xl bg-amber-50 p-3 text-sm text-amber-800">Sign in with a student account to save your XP, streak and badges.</p>}
@@ -480,19 +478,19 @@ function Summary({ subject, grade, questions, results: byIndex, total, saves, mo
               </div>
             </li>
           ))}
-          {!reviewed.length && <li className="rounded-2xl bg-green-50 p-5 text-center text-sm font-semibold text-green-700">Nothing to review — every answer was correct! 🎉</li>}
+          {!reviewed.length && <li className="rounded-2xl bg-green-50 p-5 text-center text-sm font-semibold text-green-700">Nothing to review. Every answer was correct.</li>}
         </ol>
       </div>
       <div className="flex flex-col gap-2 p-6 pt-4 sm:flex-row">
         <button onClick={onRestart} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 py-3 text-sm font-bold hover:border-royal"><RotateCcw size={16} /> Try again</button>
-        <Link href={saves ? "/student" : "/#grades"} className="btn-shine inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-navy py-3 text-sm font-bold text-white hover:bg-royal"><LayoutDashboard size={16} /> {saves ? "Back to my dashboard" : "Choose another subject"}</Link>
+        <Link href={saves ? "/student" : "/#grades"} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-navy py-3 text-sm font-bold text-white hover:bg-royal"><LayoutDashboard size={16} /> {saves ? "Back to my dashboard" : "Choose another subject"}</Link>
       </div>
     </motion.section>
   );
 }
 
 function SubscriptionDialog({ onClose }: { onClose: () => void }) {
-  return <div className="fixed inset-0 z-50 grid place-items-center bg-navy/60 px-5" role="dialog" aria-modal="true" aria-labelledby="subscription-title"><div className="relative w-full max-w-md rounded-2xl bg-white p-7 shadow-2xl"><button onClick={onClose} className="absolute right-4 top-4 p-1" aria-label="Close subscription dialog"><X size={20} /></button><Sparkles className="text-gold" /><h2 id="subscription-title" className="mt-4 text-2xl font-bold">Unlock every question</h2><p className="mt-2 text-sm leading-6 text-slate-600">Choose a plan to continue practising and get complete teacher explanations.</p><div className="mt-6 grid gap-3 sm:grid-cols-2"><Link href="/#subscriptions" className="rounded-lg border border-slate-200 p-4 transition hover:border-royal"><p className="font-bold">Monthly</p><p className="mt-1 text-sm text-slate-500">ETB 200 / month</p></Link><Link href="/#subscriptions" className="rounded-lg border border-royal bg-blue-50 p-4"><p className="font-bold">Yearly</p><p className="mt-1 text-sm text-slate-500">ETB 1,000 / year</p></Link></div><p className="mt-5 text-xs text-slate-500">Complete checkout from the subscription section.</p></div></div>;
+  return <div className="fixed inset-0 z-50 grid place-items-center bg-navy/60 px-5" role="dialog" aria-modal="true" aria-labelledby="subscription-title"><div className="relative w-full max-w-md rounded-2xl bg-white p-7 shadow-2xl"><button onClick={onClose} className="absolute right-4 top-4 p-1" aria-label="Close subscription dialog"><X size={20} /></button><Lock className="text-gold" /><h2 id="subscription-title" className="mt-4 text-2xl font-bold">Unlock every question</h2><p className="mt-2 text-sm leading-6 text-slate-600">Choose a plan to continue practising and get complete teacher explanations.</p><div className="mt-6 grid gap-3 sm:grid-cols-2"><Link href="/#subscriptions" className="rounded-lg border border-slate-200 p-4 transition hover:border-royal"><p className="font-bold">Monthly</p><p className="mt-1 text-sm text-slate-500">ETB 200 / month</p></Link><Link href="/#subscriptions" className="rounded-lg border border-royal bg-blue-50 p-4"><p className="font-bold">Yearly</p><p className="mt-1 text-sm text-slate-500">ETB 1,000 / year</p></Link></div><p className="mt-5 text-xs text-slate-500">Complete checkout from the subscription section.</p></div></div>;
 }
 
 function Message({ title, detail }: { title: string; detail: string }) { return <main className="grid min-h-screen place-items-center bg-[#f7f9fc] px-5 text-center"><div><h1 className="text-2xl font-bold">{title}</h1><p className="mt-2 max-w-md text-sm leading-6 text-slate-600">{detail}</p><Link href="/#grades" className="mt-5 inline-block rounded-lg bg-navy px-4 py-3 text-sm font-bold text-white">Choose another subject</Link></div></main>; }

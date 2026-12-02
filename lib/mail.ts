@@ -62,7 +62,7 @@ export function mailStatus() {
 
 /** Sends a test message so the super admin can confirm notifications work. */
 export function sendTestEmail(to: string) {
-  return send(to, "እውቀትNET test email ✔", layout("Email notifications are working", "This test confirms that እውቀትNET can send you emails about new registrations.", [["Sent", new Date().toUTCString()]]), "Email notifications are working.");
+  return send(to, "እውቀትNET test email", layout("Email notifications are working", "This test confirms that እውቀትNET can send you emails about new registrations.", [["Sent", new Date().toUTCString()]]), "Email notifications are working.");
 }
 
 /** Password-reset link (valid for 1 hour). */
@@ -131,7 +131,7 @@ export function notifyDecision(user: Applicant2, approved: boolean) {
     ];
     return send(
       user.email,
-      "✅ Your እውቀትNET account is approved — you have access now",
+      "Your እውቀትNET account is approved",
       layout("You have access now!", `Hi ${user.name}, good news — your ${roleWord(user.role)} account has been approved. Sign in with the email and password you registered with.`, rows, { label: teacher ? "Go to teacher login" : "Sign in and start practising", href: link }),
       `Hi ${user.name}, your ${roleWord(user.role)} account on እውቀትNET has been approved. You have access now — sign in at ${link}`,
     );
@@ -145,16 +145,15 @@ export function notifyDecision(user: Applicant2, approved: boolean) {
 }
 
 type WeeklyWinner = { name: string; email: string; rank: number | null; grade: string | null; score: number; answers: number; correct: number; days: number };
-const MEDAL = ["", "🥇", "🥈", "🥉"];
 
 /** Congratulates a student of the week (sent on Saturday at 12:00). */
 export function notifyWeeklyTop(w: WeeklyWinner, week: string, perGrade: boolean) {
   const place = `#${w.rank}${perGrade && w.grade ? ` in ${w.grade}` : ""}`;
   return send(
     w.email,
-    `${MEDAL[w.rank ?? 0] ?? "🏆"} You're ${place} student of the week on እውቀትNET!`,
-    layout(`Congratulations, ${w.name.split(" ")[0]}!`, `You are ${place} student of the week (${week}). Your hard work is paying off — keep it going!`, [
-      ["Rank", `${MEDAL[w.rank ?? 0] ?? ""} ${place}`],
+    `You're ${place} student of the week on እውቀትNET`,
+    layout(`Congratulations, ${w.name.split(" ")[0]}!`, `You are ${place} student of the week (${week}). Well done, and keep practising.`, [
+      ["Rank", place],
       ["Weekly score", `${w.score} / 100`],
       ["Answers", `${w.correct} correct of ${w.answers}`],
       ["Days practised", `${w.days} of 7`],
@@ -165,6 +164,6 @@ export function notifyWeeklyTop(w: WeeklyWinner, week: string, perGrade: boolean
 
 /** Tells the platform admin who won this week. */
 export function notifyTopStudentsSummary(to: string, winners: WeeklyWinner[], week: string) {
-  const rows: [string, string][] = winners.map((w) => [`${MEDAL[w.rank ?? 0] ?? ""} #${w.rank}${w.grade ? ` · ${w.grade}` : ""}`, `${w.name} — ${w.score}/100 (${w.correct}/${w.answers}, ${w.days} days)`]);
-  return send(to, `🏆 Students of the week: ${week}`, layout("Students of the week", `These students were announced as the top performers for ${week}. They have been notified.`, rows, { label: "Open the admin dashboard", href: `${siteUrl()}/super-admin?tab=top` }), rows.map((r) => r.join(": ")).join("\n"));
+  const rows: [string, string][] = winners.map((w) => [`#${w.rank}${w.grade ? ` · ${w.grade}` : ""}`, `${w.name} — ${w.score}/100 (${w.correct}/${w.answers}, ${w.days} days)`]);
+  return send(to, `Students of the week: ${week}`, layout("Students of the week", `These students were announced as the top performers for ${week}. They have been notified.`, rows, { label: "Open the admin dashboard", href: `${siteUrl()}/super-admin?tab=top` }), rows.map((r) => r.join(": ")).join("\n"));
 }

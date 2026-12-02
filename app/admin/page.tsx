@@ -141,17 +141,16 @@ export default function TeacherDashboard() {
 
       <div className="mx-auto grid max-w-7xl gap-6 px-5 py-8">
         {/* Welcome banner */}
-        <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy via-[#12306b] to-royal p-6 text-white sm:p-8">
-          <div className="bg-grid absolute inset-0" />
+        <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="relative overflow-hidden rounded-3xl bg-navy p-6 text-white sm:p-8">
           <div className="relative flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-xl">
-              <p className="text-xs font-bold uppercase tracking-[.18em] text-gold">{isTeacher ? "Teacher dashboard" : "Question bank"}</p>
-              <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Welcome{user ? `, ${user.name.split(" ")[0]}` : ""} 👋</h1>
+              <p className="text-sm font-semibold text-gold">{isTeacher ? "Teacher dashboard" : "Question bank"}</p>
+              <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Welcome{user ? `, ${user.name.split(" ")[0]}` : ""}</h1>
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 {isTeacher ? (
-                  <span className="glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-bold"><BookOpen size={14} className="text-gold" /> {user?.subject ?? "No subject assigned"} teacher</span>
+                  <span className="bg-white/10 ring-1 ring-white/15 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-bold"><BookOpen size={14} className="text-gold" /> {user?.subject ?? "No subject assigned"} teacher</span>
                 ) : user && (
-                  <label className="glass inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-bold">
+                  <label className="bg-white/10 ring-1 ring-white/15 inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-bold">
                     Subject
                     <select value={chosenSubject} onChange={(e) => setChosenSubject(e.target.value)} className="rounded-lg bg-white/10 px-2 py-0.5 text-white outline-none [&>option]:text-navy">{SUBJECTS.map((s) => <option key={s}>{s}</option>)}</select>
                   </label>
@@ -159,13 +158,13 @@ export default function TeacherDashboard() {
               </div>
               <p className="mt-3 text-white/70">{overview ? `${overview.students} students study ${subject}. ${overview.activeLearners} have practised so far.` : "Loading your class…"}</p>
               <div className="mt-5 flex flex-wrap gap-2">
-                <motion.button whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }} onClick={openForm} className="btn-shine inline-flex items-center gap-2 rounded-xl bg-gold px-5 py-3 text-sm font-bold text-navy shadow-lg shadow-gold/20"><Plus size={17} /> Add question</motion.button>
-                <motion.button whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }} onClick={() => setImporting(true)} className="glass inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold hover:bg-white/15"><FileUp size={17} /> Upload questions</motion.button>
+                <motion.button whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }} onClick={openForm} className="inline-flex items-center gap-2 rounded-xl bg-gold px-5 py-3 text-sm font-bold text-navy"><Plus size={17} /> Add question</motion.button>
+                <motion.button whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }} onClick={() => setImporting(true)} className="bg-white/10 ring-1 ring-white/15 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold hover:bg-white/15"><FileUp size={17} /> Upload questions</motion.button>
               </div>
             </div>
             <div className="grid grid-cols-3 gap-3 text-center">
               {[{ label: "Accuracy", value: `${accuracy}%` }, { label: "Answers", value: overview?.answers ?? "–" }, { label: "Questions", value: overview?.questions ?? "–" }].map((s) => (
-                <div key={s.label} className="glass min-w-24 rounded-2xl px-4 py-3"><p className="text-2xl font-extrabold tabular-nums">{s.value}</p><p className="text-[11px] font-semibold uppercase tracking-wider text-white/60">{s.label}</p></div>
+                <div key={s.label} className="bg-white/10 ring-1 ring-white/15 min-w-24 rounded-2xl px-4 py-3"><p className="text-2xl font-extrabold tabular-nums">{s.value}</p><p className="text-[11px] font-semibold uppercase tracking-wider text-white/60">{s.label}</p></div>
               ))}
             </div>
           </div>
@@ -213,7 +212,7 @@ export default function TeacherDashboard() {
             <motion.form initial={{ opacity: 0, y: 30, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20 }} onSubmit={save} className="mx-auto my-6 max-w-2xl rounded-3xl bg-white p-6 shadow-2xl sm:p-8">
               <div className="flex justify-between">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[.16em] text-royal">Question builder</p>
+                  <p className="text-sm font-semibold text-royal">Question builder</p>
                   <h2 className="mt-2 text-2xl font-extrabold">Publish a question</h2>
                 </div>
                 <button type="button" onClick={() => setOpen(false)} className="h-9 w-9 rounded-full hover:bg-slate-100" aria-label="Close"><X className="mx-auto" size={20} /></button>

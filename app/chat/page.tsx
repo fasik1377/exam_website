@@ -292,7 +292,7 @@ function Thread({ chat, myRole, onBack, onSent }: { chat: Chat; myRole: string; 
         {messages === null ? <div className="grid h-full place-items-center"><LoaderCircle className="animate-spin text-slate-400" /></div>
           : !messages.length ? (
             <div className="mt-10 text-center text-sm text-slate-500">
-              <p className="text-3xl">{room ? "👋" : "💬"}</p>
+              <MessageCircle size={32} className="mx-auto text-slate-300" />
               <p className="mt-2">{room ? "Be the first to start the discussion in this room." : "Say hello and ask your question."}</p>
             </div>
           ) : (
@@ -367,12 +367,12 @@ function EmptyThread() {
   );
 }
 
-const ROOM_COLORS = ["from-blue-500 to-sky-400", "from-violet-500 to-fuchsia-400", "from-emerald-500 to-teal-400", "from-orange-500 to-amber-400", "from-rose-500 to-pink-400", "from-cyan-500 to-blue-400"];
+const ROOM_COLORS = ["bg-blue-600", "bg-violet-600", "bg-emerald-600", "bg-orange-600", "bg-rose-600", "bg-cyan-700"];
 
 function ChatAvatar({ chat }: { chat: Chat }) {
   if (chat.kind === "room") {
     const color = ROOM_COLORS[[...(chat.subject ?? "general")].reduce((s, ch) => s + ch.charCodeAt(0), 0) % ROOM_COLORS.length];
-    return <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-gradient-to-br text-white ${color}`}><Hash size={18} /></span>;
+    return <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-2xl text-white ${color}`}><Hash size={18} /></span>;
   }
   return <PersonAvatar name={chat.title} teacher={chat.other?.role === "admin"} />;
 }
@@ -380,7 +380,7 @@ function ChatAvatar({ chat }: { chat: Chat }) {
 function PersonAvatar({ name, teacher, small = false }: { name: string; teacher: boolean; small?: boolean }) {
   const size = small ? "h-7 w-7 text-[10px]" : "h-10 w-10 text-sm";
   return (
-    <span title={name} className={`relative grid shrink-0 place-items-center rounded-full font-extrabold text-white ${size} ${teacher ? "bg-gradient-to-br from-orange-500 to-amber-400" : "bg-gradient-to-br from-royal to-sky-500"}`}>
+    <span title={name} className={`relative grid shrink-0 place-items-center rounded-full font-extrabold text-white ${size} ${teacher ? "bg-orange-500" : "bg-royal"}`}>
       {name.trim().charAt(0).toUpperCase() || "?"}
       {!small && <span className="absolute -bottom-0.5 -right-0.5 grid h-4 w-4 place-items-center rounded-full bg-white text-navy">{teacher ? <BookOpen size={9} /> : <GraduationCap size={9} />}</span>}
     </span>

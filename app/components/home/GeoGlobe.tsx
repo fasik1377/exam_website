@@ -38,7 +38,7 @@ export default function GeoGlobe({ reduce = false }: { reduce?: boolean }) {
   const pinVisible = Math.cos(rel) > 0;
 
   return (
-    <div className="glass flex w-60 items-center gap-3 rounded-2xl p-3.5 text-white shadow-2xl sm:w-64">
+    <div className="bg-white/10 ring-1 ring-white/15 flex w-60 items-center gap-3 rounded-2xl p-3.5 text-white shadow-2xl sm:w-64">
       <svg viewBox="0 0 100 100" className="h-20 w-20 shrink-0" aria-hidden>
         <defs>
           <radialGradient id="globe-fill" cx="35%" cy="30%">
@@ -70,7 +70,7 @@ export default function GeoGlobe({ reduce = false }: { reduce?: boolean }) {
         <circle cx={C} cy={C} r={R} fill="none" stroke="rgba(255,255,255,.5)" strokeWidth="1" />
       </svg>
       <div className="min-w-0">
-        <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-gold"><Globe2 size={14} /> Geography</p>
+        <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-gold"><Globe2 size={14} /> Geography</p>
         <p className="mt-0.5 text-xs font-semibold text-white/80">Ethiopia · 9.1°N, 40.5°E</p>
         <div className="mt-1 h-12 overflow-hidden">
           <AnimatePresence mode="wait">

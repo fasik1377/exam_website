@@ -106,7 +106,7 @@ export default function ResultsPanel({ subject, rows, subjectQuery }: { subject:
                 <tr key={r.id} onClick={() => setOpenId(r.id)} className="cursor-pointer border-b border-slate-100 transition-colors hover:bg-blue-50/40">
                   <td className="py-3">
                     <div className="flex items-center gap-3">
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-royal to-sky-500 text-xs font-extrabold text-white">{r.name.charAt(0).toUpperCase()}</span>
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-royal text-xs font-extrabold text-white">{r.name.charAt(0).toUpperCase()}</span>
                       <div className="min-w-0"><p className="truncate font-bold">{r.name}</p><p className="truncate text-xs text-slate-500">{r.email}</p></div>
                     </div>
                   </td>
@@ -159,7 +159,7 @@ function StudentDrawer({ id, subjectQuery, onClose }: { id: string; subjectQuery
         <div className="flex items-start justify-between gap-3 border-b border-slate-100 p-5">
           {detail ? (
             <div className="flex items-center gap-3">
-              <span className="grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-royal to-sky-500 text-lg font-extrabold text-white">{detail.student.name.charAt(0).toUpperCase()}</span>
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-royal text-lg font-extrabold text-white">{detail.student.name.charAt(0).toUpperCase()}</span>
               <div>
                 <p className="text-lg font-extrabold">{detail.student.name}</p>
                 <p className="text-sm text-slate-500">{detail.student.email}</p>

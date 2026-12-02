@@ -56,7 +56,7 @@ export default function SiteHeader() {
           ) : (
             <>
               <Link href="/login" className={`rounded-xl px-3.5 py-2.5 text-sm font-bold ${light ? "text-navy hover:bg-slate-100" : "text-white hover:bg-white/10"}`}>Sign in</Link>
-              <Link href="/signup" className="btn-shine rounded-xl bg-gold px-4 py-2.5 text-sm font-bold text-navy shadow-sm hover:shadow-md">Create account</Link>
+              <Link href="/signup" className="rounded-xl bg-gold px-4 py-2.5 text-sm font-bold text-navy shadow-sm hover:shadow-md">Create account</Link>
             </>
           )}
         </div>
@@ -96,7 +96,7 @@ export default function SiteHeader() {
       </AnimatePresence>
 
       {/* Reading progress */}
-      <motion.div style={{ scaleX: scrollYProgress }} className="absolute bottom-0 left-0 h-0.5 w-full origin-left bg-gradient-to-r from-royal to-gold" />
+      <motion.div style={{ scaleX: scrollYProgress }} className="absolute bottom-0 left-0 h-0.5 w-full origin-left bg-royal" />
     </header>
   );
 }

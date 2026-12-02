@@ -38,7 +38,7 @@ export default function PaymentsSection({ onToast }: { onToast: (ok: boolean, te
 
   return (
     <div className="mt-5">
-      <p className="text-xs font-bold uppercase tracking-[.16em] text-royal">Monetisation</p>
+      <p className="text-sm font-semibold text-royal">Monetisation</p>
       <h1 className="mt-1 text-3xl font-extrabold tracking-tight">Student payments</h1>
       <p className="mt-1 text-sm text-slate-500">Decide whether students practise for free or subscribe after a number of free questions. Changes apply immediately.</p>
 
@@ -73,7 +73,7 @@ export default function PaymentsSection({ onToast }: { onToast: (ok: boolean, te
 
         {/* What students see */}
         <div className={`rounded-2xl p-5 ${on ? "bg-amber-50" : "bg-green-50"}`}>
-          <p className="text-xs font-bold uppercase tracking-[.14em] text-slate-500">What students see now</p>
+          <p className="text-sm font-semibold text-slate-500">What students see now</p>
           {on ? (
             <>
               <p className="mt-3 flex items-center gap-2 font-extrabold text-amber-800"><Lock size={18} /> Paid access</p>

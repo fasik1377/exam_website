@@ -16,7 +16,7 @@ export default function Brand({ href = "/", tone = "dark", size = "md", subtitle
           <span className={tone === "light" ? "text-white" : "text-navy"}>እውቀት</span>
           <span className="text-gold">NET</span>
         </span>
-        {subtitle && <span className={`block text-[11px] font-semibold uppercase tracking-[.16em] ${tone === "light" ? "text-white/55" : "text-slate-500"}`}>{subtitle}</span>}
+        {subtitle && <span className={`block text-xs font-medium ${tone === "light" ? "text-white/55" : "text-slate-500"}`}>{subtitle}</span>}
       </span>
     </Link>
   );

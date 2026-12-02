@@ -41,7 +41,6 @@ html.dark .bg-teal-50 { background-color: color-mix(in srgb, #14b8a6 12%, transp
 html.dark .bg-violet-100 { background-color: color-mix(in srgb, #8b5cf6 20%, transparent); }
 html.dark .bg-violet-50 { background-color: color-mix(in srgb, #8b5cf6 12%, transparent); }
 html.dark .bg-white { background-color: #111a2c; }
-html.dark .bg-white\/70 { background-color: color-mix(in srgb, #111a2c 70%, transparent); }
 html.dark .bg-white\/80 { background-color: color-mix(in srgb, #111a2c 80%, transparent); }
 html.dark .bg-white\/90 { background-color: color-mix(in srgb, #111a2c 90%, transparent); }
 html.dark .bg-white\/95 { background-color: color-mix(in srgb, #111a2c 95%, transparent); }
@@ -62,16 +61,12 @@ html.dark .border-slate-300 { border-color: #344563; }
 html.dark .border-slate-50 { border-color: #1b2740; }
 html.dark .border-white\/40 { border-color: color-mix(in srgb, #26344f 40%, transparent); }
 html.dark .fill-slate-400 { fill: #4a5b78; }
-html.dark .from-amber-50 { --tw-gradient-from: color-mix(in srgb, #f59e0b 12%, transparent); }
-html.dark .from-blue-50 { --tw-gradient-from: color-mix(in srgb, #3b82f6 12%, transparent); }
-html.dark .from-slate-300 { --tw-gradient-from: #33445f; }
 html.dark .ring-amber-200 { --tw-ring-color: color-mix(in srgb, #f59e0b 40%, transparent); }
 html.dark .ring-green-100 { --tw-ring-color: color-mix(in srgb, #22c55e 40%, transparent); }
 html.dark .ring-green-200 { --tw-ring-color: color-mix(in srgb, #22c55e 40%, transparent); }
 html.dark .ring-navy { --tw-ring-color: #9fb3d9; }
 html.dark .ring-slate-200 { --tw-ring-color: #26344f; }
 html.dark .ring-white { --tw-ring-color: #26344f; }
-html.dark .ring-white\/50 { --tw-ring-color: color-mix(in srgb, #26344f 50%, transparent); }
 html.dark .text-amber-600 { color: #fcd34d; }
 html.dark .text-amber-700 { color: #fcd34d; }
 html.dark .text-amber-800 { color: #fcd34d; }
@@ -104,9 +99,6 @@ html.dark .text-slate-700 { color: #c5d0e0; }
 html.dark .text-teal-600 { color: #5eead4; }
 html.dark .text-violet-600 { color: #c4b5fd; }
 html.dark .text-violet-700 { color: #c4b5fd; }
-html.dark .to-amber-200 { --tw-gradient-to: color-mix(in srgb, #f59e0b 30%, transparent); }
-html.dark .to-slate-100 { --tw-gradient-to: #1b2740; }
-html.dark .to-white { --tw-gradient-to: #111a2c; }
 html.dark .disabled\:bg-slate-50:disabled { background-color: #152035; }
 html.dark .disabled\:text-slate-500:disabled { color: #94a3bd; }
 html.dark .focus-within\:bg-white:focus-within { background-color: #111a2c; }

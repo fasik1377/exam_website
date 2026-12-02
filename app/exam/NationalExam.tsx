@@ -1,6 +1,6 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
-import { AlertTriangle, BookMarked, CalendarDays, CheckCircle2, ChevronLeft, ChevronRight, Clock3, Eraser, Flag, LayoutGrid, LoaderCircle, Maximize, PanelRightClose, PanelRightOpen, Send, ShieldAlert, X } from "lucide-react";
+import { AlertTriangle, BookMarked, CalendarDays, CheckCircle2, ChevronLeft, ChevronRight, Clock3, Compass, Eraser, Flag, LayoutGrid, LoaderCircle, Maximize, PanelRightClose, PanelRightOpen, Send, ShieldAlert, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import RichText from "@/app/components/RichText";
 import { xpFor } from "@/lib/gamification";
@@ -193,7 +193,7 @@ export default function NationalExam({ questions, subject, grade, candidate, sec
     return (
       <motion.section initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
         <div className="bg-navy p-6 text-white sm:p-8">
-          <p className="text-xs font-bold uppercase tracking-[.18em] text-gold">Exam mode · national exam simulation</p>
+          <p className="text-sm font-semibold text-gold">Exam mode · national exam simulation</p>
           <h1 className="mt-2 text-2xl font-extrabold sm:text-3xl">{subject}</h1>
           <div className="mt-5 grid gap-3 text-sm sm:grid-cols-4">
             {[["Candidate", candidate], ["Grade", grade], ["Questions", String(questions.length)], ["Time allowed", `${Math.round(timeAllowed / 60)} minutes`]].map(([k, v]) => (
@@ -204,14 +204,14 @@ export default function NationalExam({ questions, subject, grade, candidate, sec
         <div className="p-6 sm:p-8">
           <h2 className="text-lg font-extrabold">Exam rules — read before you start</h2>
           <ol className="mt-4 grid gap-2.5 text-sm text-slate-700">
-            {[
-              ["⏱️", `One clock for the whole exam (${Math.round(timeAllowed / 60)} minutes). When it reaches zero your answers are submitted automatically.`],
-              ["🧭", "Move freely between questions with Next / Previous or the answer sheet on the right."],
-              ["✏️", "Choose one answer per question. To change it, press “Clear choice” first, then choose again."],
-              ["🚩", "Flag questions you want to come back to. Flags don't change your score."],
-              ["🚫", `Stay on this page. Switching tabs, leaving the window or exiting full screen stops the exam and is recorded. The ${MAX_VIOLATIONS}rd time, your exam is submitted.`],
-              ["✅", "Answers and explanations are shown only after you submit."],
-            ].map(([icon, text]) => <li key={text} className="flex gap-3 rounded-xl bg-slate-50 p-3"><span className="text-lg">{icon}</span><span>{text}</span></li>)}
+            {([
+              [Clock3, `One clock for the whole exam (${Math.round(timeAllowed / 60)} minutes). When it reaches zero your answers are submitted automatically.`],
+              [Compass, "Move freely between questions with Next / Previous or the answer sheet on the right."],
+              [Eraser, "Choose one answer per question. To change it, press “Clear choice” first, then choose again."],
+              [Flag, "Flag questions you want to come back to. Flags don't change your score."],
+              [ShieldAlert, `Stay on this page. Switching tabs, leaving the window or exiting full screen stops the exam and is recorded. The ${MAX_VIOLATIONS}rd time, your exam is submitted.`],
+              [CheckCircle2, "Answers and explanations are shown only after you submit."],
+            ] as const).map(([Icon, text]) => <li key={text} className="flex gap-3 rounded-xl bg-slate-50 p-3"><Icon size={18} className="mt-0.5 shrink-0 text-royal" /><span>{text}</span></li>)}
           </ol>
           {freeNote && <p className="mt-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-800">{freeNote}</p>}
           {resume && <p className="mt-4 flex items-center gap-2 rounded-xl bg-blue-50 p-3 text-sm font-semibold text-royal"><Clock3 size={16} /> You have an exam in progress with about {clock(resume.leftAtLoad)} left. Resume it to continue where you stopped.</p>}
@@ -221,7 +221,7 @@ export default function NationalExam({ questions, subject, grade, candidate, sec
           <div className="mt-5 flex flex-col gap-2 sm:flex-row">
             <button type="button" onClick={onCancel} className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-bold hover:bg-slate-50">Back</button>
             {resume && <button type="button" disabled={!agree} onClick={() => begin(resume)} className="rounded-xl border-2 border-royal px-5 py-3 text-sm font-bold text-royal disabled:opacity-40">Resume my exam</button>}
-            <button type="button" disabled={!agree} onClick={() => { try { localStorage.removeItem(storageKey); } catch {} begin(null); }} className="btn-shine inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3 text-sm font-bold text-white hover:bg-royal disabled:opacity-40">
+            <button type="button" disabled={!agree} onClick={() => { try { localStorage.removeItem(storageKey); } catch {} begin(null); }} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3 text-sm font-bold text-white hover:bg-royal disabled:opacity-40">
               <Maximize size={16} /> {resume ? "Start a new exam" : "Start the exam (full screen)"}
             </button>
           </div>
@@ -283,7 +283,7 @@ export default function NationalExam({ questions, subject, grade, candidate, sec
       {/* Exam bar */}
       <div className="sticky top-[4.5rem] z-20 mb-4 flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white/95 px-4 py-3 shadow-sm backdrop-blur">
         <div className="min-w-0 flex-1">
-          <p className="truncate text-xs font-bold uppercase tracking-[.14em] text-royal">{grade} · {subject} · exam</p>
+          <p className="truncate text-sm font-semibold text-royal">{grade} · {subject} · exam</p>
           <p className="truncate text-sm font-semibold text-slate-500">{candidate} · {answeredCount}/{questions.length} answered{violations ? <span className="ml-2 font-bold text-red-600">· left exam {violations}/{MAX_VIOLATIONS}</span> : null}</p>
         </div>
         <motion.span animate={urgent ? { scale: [1, 1.06, 1] } : { scale: 1 }} transition={urgent ? { duration: 1, repeat: Infinity } : {}} role="timer" aria-label={`${left} seconds left`}
