@@ -9,6 +9,7 @@ import HeroQuiz from "@/app/components/home/HeroQuiz";
 import SupportChat from "@/app/components/home/SupportChat";
 import SubjectMarquee from "@/app/components/home/SubjectMarquee";
 import PricingNote from "@/app/components/home/PricingNote";
+import StudyMethods from "@/app/components/home/StudyMethods";
 
 
 const STEPS = [
@@ -104,6 +105,20 @@ export default function Home() {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      {/* Study methods */}
+      <section id="study" className="scroll-mt-16">
+        <div className="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-24">
+          <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <SectionLabel>Study smarter</SectionLabel>
+              <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Study methods that work.</h2>
+            </div>
+            <p className="max-w-sm text-sm leading-6 text-slate-500">Six proven techniques, explained step by step with examples from the Ethiopian curriculum. Pick the one that fits your problem.</p>
+          </Reveal>
+          <StudyMethods />
         </div>
       </section>
 

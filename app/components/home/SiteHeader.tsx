@@ -12,6 +12,7 @@ import { dashboardFor, useSession } from "@/app/components/useSession";
 const LINKS = [
   { href: "#grades", label: "Subjects" },
   { href: "#how", label: "How it works" },
+  { href: "#study", label: "Study tips" },
   { href: "#subscriptions", label: "Plans" },
   { href: "#support", label: "Support" },
 ];

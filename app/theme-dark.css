@@ -10,6 +10,7 @@ html.dark .bg-blue-50 { background-color: color-mix(in srgb, #3b82f6 12%, transp
 html.dark .bg-blue-50\/40 { background-color: color-mix(in srgb, color-mix(in srgb, #3b82f6 12%, transparent) 40%, transparent); }
 html.dark .bg-blue-50\/50 { background-color: color-mix(in srgb, color-mix(in srgb, #3b82f6 12%, transparent) 50%, transparent); }
 html.dark .bg-cyan-50 { background-color: color-mix(in srgb, #06b6d4 12%, transparent); }
+html.dark .bg-emerald-100 { background-color: color-mix(in srgb, #10b981 20%, transparent); }
 html.dark .bg-emerald-50 { background-color: color-mix(in srgb, #10b981 12%, transparent); }
 html.dark .bg-green-50 { background-color: color-mix(in srgb, #22c55e 12%, transparent); }
 html.dark .bg-green-50\/40 { background-color: color-mix(in srgb, color-mix(in srgb, #22c55e 12%, transparent) 40%, transparent); }
@@ -47,6 +48,7 @@ html.dark .bg-white\/95 { background-color: color-mix(in srgb, #111a2c 95%, tran
 html.dark .border-amber-200 { border-color: color-mix(in srgb, #f59e0b 40%, transparent); }
 html.dark .border-amber-200\/80 { border-color: color-mix(in srgb, color-mix(in srgb, #f59e0b 40%, transparent) 80%, transparent); }
 html.dark .border-amber-300 { border-color: color-mix(in srgb, #f59e0b 40%, transparent); }
+html.dark .border-emerald-200 { border-color: color-mix(in srgb, #10b981 40%, transparent); }
 html.dark .border-green-100 { border-color: color-mix(in srgb, #22c55e 40%, transparent); }
 html.dark .border-green-200 { border-color: color-mix(in srgb, #22c55e 40%, transparent); }
 html.dark .border-green-300 { border-color: color-mix(in srgb, #22c55e 40%, transparent); }
@@ -67,6 +69,7 @@ html.dark .ring-green-200 { --tw-ring-color: color-mix(in srgb, #22c55e 40%, tra
 html.dark .ring-navy { --tw-ring-color: #9fb3d9; }
 html.dark .ring-slate-200 { --tw-ring-color: #26344f; }
 html.dark .ring-white { --tw-ring-color: #26344f; }
+html.dark .stroke-slate-100 { stroke: #1e2b44; }
 html.dark .text-amber-600 { color: #fcd34d; }
 html.dark .text-amber-700 { color: #fcd34d; }
 html.dark .text-amber-800 { color: #fcd34d; }
