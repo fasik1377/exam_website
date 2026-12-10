@@ -10,6 +10,7 @@ import SupportChat from "@/app/components/home/SupportChat";
 import SubjectMarquee from "@/app/components/home/SubjectMarquee";
 import PricingNote from "@/app/components/home/PricingNote";
 import StudyMethods from "@/app/components/home/StudyMethods";
+import ChristmasGreeting from "@/app/components/ChristmasGreeting";
 
 
 const STEPS = [
@@ -43,6 +44,9 @@ export default function Home() {
   return (
     <main className="min-h-screen overflow-x-clip bg-[#f7f9fc] text-navy">
       <SiteHeader />
+      <div className="bg-navy">
+        <ChristmasGreeting className="mx-auto max-w-7xl px-5 pt-6 lg:px-8" />
+      </div>
       <Hero />
 
       {/* Subject marquee */}

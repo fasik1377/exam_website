@@ -11,6 +11,7 @@ import TopStudents, { AwardBanner } from "./TopStudents";
 import Compete from "./Compete";
 import StudyToolkit from "./StudyToolkit";
 import StudyTip from "./StudyTip";
+import ChristmasGreeting from "@/app/components/ChristmasGreeting";
 import { Badges, Leaderboard, LevelCard, WeekActivity, type Badge, type Level } from "./Engagement";
 import { plainSummary } from "@/lib/highlight";
 
@@ -80,6 +81,8 @@ export default function StudentDashboard() {
       </header>
 
       <div className="mx-auto grid max-w-6xl gap-6 px-5 py-8">
+        <ChristmasGreeting practiceHref="#practise" />
+
         <section className="relative overflow-hidden rounded-3xl bg-navy p-6 text-white sm:p-8">
           <div className="relative">
             <p className="text-sm font-semibold text-gold">Student dashboard</p>
