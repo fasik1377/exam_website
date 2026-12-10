@@ -135,6 +135,7 @@ html.dark .hover\:bg-slate-50\/70:hover { background-color: color-mix(in srgb, #
 html.dark .hover\:bg-white:hover { background-color: #111a2c; }
 html.dark .hover\:bg-white\/10:hover { background-color: color-mix(in srgb, #ffffff 10%, transparent); }
 html.dark .hover\:bg-white\/15:hover { background-color: color-mix(in srgb, #ffffff 15%, transparent); }
+html.dark .hover\:bg-white\/20:hover { background-color: color-mix(in srgb, #ffffff 20%, transparent); }
 html.dark .hover\:bg-white\/5:hover { background-color: color-mix(in srgb, #ffffff 5%, transparent); }
 html.dark .hover\:bg-white\/50:hover { background-color: color-mix(in srgb, #111a2c 50%, transparent); }
 html.dark .hover\:border-amber-400:hover { border-color: #f59e0b; }

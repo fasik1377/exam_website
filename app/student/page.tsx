@@ -5,13 +5,12 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import Brand from "@/app/components/Brand";
 import AccountMenu from "@/app/components/AccountMenu";
-import { useHydrated } from "@/app/components/useHydrated";
 import { useSubjects } from "@/app/components/useSubjects";
 import { GRADES, STREAMS, hasPlayground, needsStream, secondsPerQuestion, streamLabel, subjectsForStudent, type Stream } from "@/lib/subjects";
 import TopStudents, { AwardBanner } from "./TopStudents";
 import Compete from "./Compete";
 import StudyToolkit from "./StudyToolkit";
-import { tipFor } from "@/lib/studyMethods";
+import StudyTip from "./StudyTip";
 import { Badges, Leaderboard, LevelCard, WeekActivity, type Badge, type Level } from "./Engagement";
 import { plainSummary } from "@/lib/highlight";
 
@@ -63,10 +62,6 @@ export default function StudentDashboard() {
     { label: "Badges earned", value: data ? `${earned}/${data.badges.length}` : "–", icon: CheckCircle2, tint: "bg-green-50 text-green-600" },
   ];
   const codeSubjects = grade ? subjectsForStudent(grade, stream, subjectList).filter(hasPlayground).map((s) => s.name) : [];
-  const hydrated = useHydrated();
-  // Tip of the day: chosen in the browser so the pre-built page never disagrees with today.
-  const [tipOffset, setTipOffset] = useState(0);
-  const tip = hydrated ? tipFor(new Date(), tipOffset) : "";
   const examLink = (subject: string) => `/exam?grade=${encodeURIComponent(grade ?? "Grade 12")}&subject=${encodeURIComponent(subject)}`;
 
   return (
@@ -205,7 +200,7 @@ export default function StudentDashboard() {
               <span className="rounded-full bg-violet-50 px-3 py-1 text-xs font-bold text-violet-700">{data?.week ?? 0} answers</span>
             </div>
             <div className="mt-5">{data ? <WeekActivity days={data.activity} goal={data.dailyGoal} /> : <div className="h-36 animate-pulse rounded-2xl bg-slate-100" />}</div>
-            <div className="mt-4 flex items-start gap-3 rounded-xl bg-blue-50 p-3 text-sm text-slate-700"><p className="flex-1"><b className="text-royal">Study tip:</b> {tip}</p><button type="button" onClick={() => setTipOffset((o) => o + 1)} className="shrink-0 rounded-lg px-2 py-0.5 text-xs font-bold text-royal hover:bg-blue-100">Another tip</button></div>
+            <StudyTip />
           </section>
           <section className="rounded-3xl border border-slate-200 bg-white p-6">
             <h2 className="flex items-center gap-2 text-lg font-extrabold"><Trophy size={18} className="text-gold" /> Leaderboard</h2>

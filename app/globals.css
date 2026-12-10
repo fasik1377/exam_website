@@ -66,6 +66,36 @@ button:not(:disabled) {
   to { transform: translateX(-50%); }
 }
 
+/* Home hero entrance (delays are set inline). */
+.hero-word, .hero-rise, .hero-pop, .hero-left, .hero-right, .hero-orbit {
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+}
+.hero-word { animation-name: hero-word; animation-duration: 0.75s; }
+.hero-rise { animation-name: hero-rise; }
+.hero-pop { animation-name: hero-pop; animation-duration: 0.45s; }
+.hero-left { animation-name: hero-left; }
+.hero-right { animation-name: hero-right; }
+.hero-orbit { animation-name: hero-orbit; animation-duration: 1.1s; }
+@keyframes hero-word { from { transform: translateY(110%); } }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes hero-pop { from { opacity: 0; transform: scale(0.85); } }
+@keyframes hero-left { from { opacity: 0; transform: translateX(-28px); } }
+@keyframes hero-right { from { opacity: 0; transform: translateX(28px); } }
+@keyframes hero-orbit { from { opacity: 0; transform: scale(0.9) rotate(-8deg); } }
+
+/* Study tip timer bar (duration is set inline). */
+.tip-progress {
+  width: 0;
+  animation-name: tip-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@keyframes tip-progress {
+  to { width: 100%; }
+}
+
 @keyframes spin-slow {
   to { transform: rotate(360deg); }
 }
