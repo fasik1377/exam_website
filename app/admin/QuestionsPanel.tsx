@@ -8,7 +8,7 @@ import { ago, pct } from "./ResultsPanel";
 import { plainSummary } from "@/lib/highlight";
 
 export type QuestionRow = {
-  id: string; prompt: string; type: "mcq" | "truefalse"; grade: string; unit: string; year: string;
+  id: string; prompt: string; passage?: string; type: "mcq" | "truefalse"; grade: string; unit: string; year: string;
   choices: string[]; correctAnswer: number; explanation: string;
   published: boolean; teacher: string; mine: boolean; createdAt: string; answers: number; correct: number;
 };
@@ -76,6 +76,7 @@ export default function QuestionsPanel({ subject, rows, canManageAll, onChanged,
                     <span className="rounded-full bg-slate-100 px-2 py-0.5 text-slate-600">{q.grade}</span>
                     {q.unit && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-slate-600">{q.unit}</span>}
                     {q.year && <span className="rounded-full bg-blue-50 px-2 py-0.5 text-royal">{q.year}</span>}
+                    {q.passage && <span className="rounded-full bg-violet-50 px-2 py-0.5 text-violet-700">With passage</span>}
                     {!q.published && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-amber-800">Hidden</span>}
                     {!q.mine && <span className="text-slate-400">by {q.teacher}</span>}
                   </div>

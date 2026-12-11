@@ -1,12 +1,13 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
 import { AlertTriangle, CheckCircle2, Download, FileText, ListChecks, LoaderCircle, ToggleLeft, Trash2, UploadCloud, X } from "lucide-react";
-import { useRef, useState, type DragEvent } from "react";
+import { Fragment, useRef, useState, type DragEvent } from "react";
 import { TEMPLATE, convertType, validate, type ParsedQuestion, type QuestionType } from "@/lib/questionParser";
 import { useSubjects } from "@/app/components/useSubjects";
 import GradePills from "@/app/components/GradePills";
 import CodeTextarea from "@/app/components/CodeTextarea";
 import ChoiceEditor from "./ChoiceEditor";
+import PassageField from "./PassageField";
 import SourceFields from "./SourceFields";
 import { gradesFor } from "@/lib/subjects";
 
@@ -63,13 +64,22 @@ export default function ImportDialog({ defaultSubject, lockSubject = false, onCl
   const update = (index: number, change: Partial<ParsedQuestion>) =>
     setQuestions((list) => list.map((q, i) => (i === index ? validate({ ...q, ...change }) : q)));
 
+  /** Index of the last question that shares question `i`s passage. */
+  const groupEnd = (i: number) => { let j = i; while (j + 1 < questions.length && questions[j + 1].passage === questions[i].passage) j++; return j; };
+
+  /** A passage is shared by its group of questions: editing or removing it changes all of them. */
+  const updatePassage = (index: number, passage: string) => {
+    const old = questions[index].passage;
+    setQuestions((list) => list.map((q, i) => (i === index || (old && q.passage === old) ? { ...q, passage } : q)));
+  };
+
   async function publish() {
     setPublishing(true);
     setError("");
     const response = await fetch("/api/questions", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...meta, grade, unit: meta.unit, questions: ready.map((q) => ({ type: q.type, question: q.prompt, choices: q.choices, correctAnswer: q.correctAnswer, explanation: q.explanation })) }),
+      body: JSON.stringify({ ...meta, grade, unit: meta.unit, questions: ready.map((q) => ({ type: q.type, passage: q.passage, question: q.prompt, choices: q.choices, correctAnswer: q.correctAnswer, explanation: q.explanation })) }),
     }).catch(() => null);
     const data = await response?.json().catch(() => ({}));
     setPublishing(false);
@@ -167,7 +177,13 @@ export default function ImportDialog({ defaultSubject, lockSubject = false, onCl
 
               <ol className="mt-4 grid max-h-[55vh] gap-3 overflow-y-auto pr-1">
                 {questions.map((q, i) => (
-                  <li key={i} className={`rounded-2xl border p-4 ${q.issues.length ? "border-amber-300 bg-amber-50/40" : "border-slate-200"}`}>
+                  <Fragment key={i}>
+                  {q.passage && q.passage !== questions[i - 1]?.passage && (
+                    <li className="rounded-2xl border border-violet-200 bg-violet-50/40 p-4">
+                      <PassageField value={q.passage} onChange={(passage) => updatePassage(i, passage)} hint={groupEnd(i) > i ? `Shown above questions ${i + 1} to ${groupEnd(i) + 1}. Check that it is complete.` : `Shown above question ${i + 1}. Check that it is complete.`} />
+                    </li>
+                  )}
+                  <li className={`rounded-2xl border p-4 ${q.issues.length ? "border-amber-300 bg-amber-50/40" : "border-slate-200"}`}>
                     <div className="flex items-start gap-2">
                       <span className="mt-2 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-navy text-[11px] font-bold text-white">{i + 1}</span>
                       <CodeTextarea className="min-w-0 flex-1 text-sm" rows={2} value={q.prompt} onChange={(prompt) => update(i, { prompt })} />
@@ -184,10 +200,11 @@ export default function ImportDialog({ defaultSubject, lockSubject = false, onCl
                       <ChoiceEditor compact type={q.type} name={`q${i}`} choices={q.choices} correctAnswer={q.correctAnswer} onChange={(next) => update(i, next)} />
                     </div>
                     <div className="mt-2 pl-8">
-                      <input value={q.explanation} onChange={(e) => update(i, { explanation: e.target.value })} placeholder="Explanation (optional)" className="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-sm" />
+                      <textarea value={q.explanation} onChange={(e) => update(i, { explanation: e.target.value })} placeholder="Explanation (optional)" rows={Math.min(10, Math.max(1, q.explanation.split("\n").reduce((n, l) => n + Math.ceil((l.length || 1) / 90), 0)))} className="w-full resize-y rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-sm leading-6" />
                       {q.issues.length > 0 && <p className="mt-2 flex items-center gap-1.5 text-xs font-bold text-amber-700"><AlertTriangle size={13} />{q.issues.join(" · ")}</p>}
                     </div>
                   </li>
+                  </Fragment>
                 ))}
               </ol>
 

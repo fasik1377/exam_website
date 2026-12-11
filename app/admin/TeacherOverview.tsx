@@ -51,7 +51,7 @@ export default function TeacherOverview({ data, students, onOpenResults }: { dat
           <div className="mt-3"><Meter value={accuracy} label="Class accuracy" /></div>
           <p className="mt-2 text-sm text-slate-500">{data?.correct ?? 0} correct of {data?.answers ?? 0} answers</p>
 
-          <p className="mt-6 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400"><AlertTriangle size={13} className="text-red-500" /> Students who need help</p>
+          <p className="mt-6 flex items-center gap-1.5 text-xs font-bold text-slate-400"><AlertTriangle size={13} className="text-red-500" /> Students who need help</p>
           {needHelp.length ? (
             <ul className="mt-2 grid gap-2">
               {needHelp.map((s) => (

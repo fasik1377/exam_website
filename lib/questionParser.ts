@@ -15,6 +15,10 @@
  *   Answer: True  /  Answer: F  /  choices "A. True  B. False"
  *
  * Plus an "Answer key" section at the end: "1. B  2-C  3) True  4. F".
+ *
+ * Reading passages: a long block of unnumbered text before numbered questions ("Read the passage
+ * below and answer questions 21–25." followed by the text) is attached to those questions as their
+ * passage. Paragraph breaks inside passages, questions and explanations are kept.
  */
 
 export type QuestionType = "mcq" | "truefalse";
@@ -22,6 +26,8 @@ export type QuestionType = "mcq" | "truefalse";
 export type ParsedQuestion = {
   number: number | null;
   type: QuestionType;
+  /** Reading passage shared by a group of questions ("" when there is none). */
+  passage: string;
   prompt: string;
   choices: string[];
   correctAnswer: number; // -1 when unknown
@@ -31,7 +37,12 @@ export type ParsedQuestion = {
 
 export const TRUE_FALSE = ["True", "False"];
 
-const QUESTION = /^(?:q(?:uestion)?\s*\.?\s*)?(\d{1,3})\s*[.)\-:–]\s*(.+)$/i;
+const QUESTION = /^(?:q(?:uestion)?\s*\.?\s*)?(\d{1,3})\s*([.)\-:–])\s*(.+)$/i;
+/** Lines that open a new block (a passage or instructions) rather than continuing a choice or explanation. */
+const BLOCK_START = /^(?:read\b|reading\b|passage\b|comprehension\b|directions?\b|instructions?\b|text\s*(?:[ivx]+|\d+)\b|ምንባ|አንብ|መመሪያ|ትእዛዝ)/i;
+// English and Amharic (ምንባብ = passage, አንብ… = read).
+const PASSAGE_WORDS = /\bpassage\b|\bread\s+the\s+(?:following|text|story|paragraph|passage)|\bcomprehension\b|\btext\s+below\b|ምንባ|አንብ/i;
+const QUESTION_RANGE = /(?:questions?|items?|numbers?|nos?\.?|ከ)\s*(\d{1,3})\s*(?:-|–|—|to|through|and|እስከ)\s*(\d{1,3})/i;
 const CHOICE = /^\(?([a-h])\s*[.)\]:–-]\s*(.*)$/i;
 const ANSWER = /^(?:the\s+)?(?:correct\s+)?(?:answer|ans|key)\s*(?:is)?\s*[:.\-–=]?\s*\(?(true|false|[a-h]|t)\)?(?:[\s.).:,-]|$)/i;
 const EXPLANATION = /^(?:explanation|explain|reason|solution|rationale)\s*[:.\-–]\s*(.*)$/i;
@@ -66,18 +77,34 @@ function splitInlineChoices(line: string): string[] {
   return line.split(/\s+(?=\(?[b-h]\s*[.)]\s)/i);
 }
 
-/** Restores line structure when a PDF or paste flattened it into long lines. */
+/**
+ * Restores line structure when a PDF or paste flattened questions into long lines. Only lines
+ * that really hold several choices count ("... B. ... C. ..."): an ordinary long paragraph, such
+ * as a reading passage, is left alone so it is not cut into fake questions.
+ */
 function restoreLines(text: string) {
   const lines = text.split("\n");
-  const longLines = lines.filter((l) => l.length > 220).length;
-  if (longLines < Math.max(1, lines.length * 0.2)) return text;
+  const flattened = lines.filter((l) => l.length > 220 && /\s\(?B\s*[.)]\s+\S/.test(l) && /\s\(?C\s*[.)]\s+\S/.test(l)).length;
+  if (flattened < Math.max(1, lines.filter((l) => l.trim()).length * 0.2)) return text;
   return text
     .replace(/\s+(?=(?:q(?:uestion)?\s*)?\d{1,3}\s*[.)]\s+\S)/gi, "\n")
     .replace(/\s+(?=\(?[A-H]\s*[.)]\s+\S)/g, "\n")
     .replace(/\s+(?=(?:answer|ans|explanation)\s*[:.-])/gi, "\n");
 }
 
-type Draft = ParsedQuestion & { tfHint: boolean; answerToken: string | null };
+type Draft = ParsedQuestion & { tfHint: boolean; answerToken: string | null; section: number };
+
+/**
+ * Adds a line to running text. A blank line before it starts a new paragraph; a line that follows
+ * a finished sentence starts a new line (Word paragraphs); otherwise it continues the sentence
+ * (a PDF line that was wrapped).
+ */
+function joinText(previous: string, line: string, gap: boolean) {
+  if (!previous) return line;
+  if (gap) return `${previous}\n\n${line}`;
+  if (/[.?!:;"”’)]$/.test(previous) && /^[\p{Lu}\p{Script=Ethiopic}"“‘(\d]/u.test(line)) return `${previous}\n${line}`;
+  return `${previous} ${line}`;
+}
 
 const FENCE = /^[ \t]*```[ \t]*([\w+#.-]*)[^\n]*\n([\s\S]*?)\n?[ \t]*```[ \t]*$/gm;
 
@@ -101,6 +128,7 @@ export function parseQuestions(raw: string): { questions: ParsedQuestion[]; warn
   const restore = (text: string) => text.replace(/\s*⟦CODE(\d+)⟧\s*/g, (_, i: string) => (blocks[Number(i)].startsWith("$$") ? ` ${blocks[Number(i)]} ` : `\n${blocks[Number(i)]}\n`)).trim();
   for (const q of result.questions) {
     q.prompt = restore(q.prompt);
+    q.passage = restore(q.passage);
     q.explanation = restore(q.explanation);
     q.choices = q.choices.map(restore);
     validate(q);
@@ -110,26 +138,42 @@ export function parseQuestions(raw: string): { questions: ParsedQuestion[]; warn
 
 function parseText(raw: string): { questions: ParsedQuestion[]; warnings: string[] } {
   const warnings: string[] = [];
-  const text = restoreLines(raw.replace(/\r\n?/g, "\n").replace(/[ \t]/g, " ").replace(/[•▪●]/g, ""));
-  const lines = text.split("\n").map((l) => l.trim()).flatMap(splitInlineChoices).map((l) => l.trim()).filter(Boolean);
+  const text = restoreLines(raw.replace(/\r\n?/g, "\n").replace(/[ \t]/g, " ").replace(/[•▪●]/g, ""));
+  // Keep track of blank lines: they mark paragraph breaks inside passages and long questions.
+  const lines: { text: string; gap: boolean }[] = [];
+  let blank = false;
+  for (const rawLine of text.split("\n")) {
+    const parts = splitInlineChoices(rawLine.trim()).map((l) => l.trim()).filter(Boolean);
+    if (!parts.length) { blank = true; continue; }
+    parts.forEach((part, i) => lines.push({ text: part, gap: blank && i === 0 }));
+    blank = false;
+  }
 
   const drafts: Draft[] = [];
   let current: Draft | null = null;
   let mode: "prompt" | "choices" | "explanation" | "key" = "prompt";
   let tfSection = false;
+  let section = 0;
+  let lastNumber: number | null = null;
   const answerKey = new Map<number, string>();
 
   const start = (number: number | null, prompt: string): Draft => {
     let tfHint = tfSection;
     if (TF_TAG.test(prompt) || TF_PREFIX.test(prompt)) { tfHint = true; prompt = prompt.replace(TF_TAG, "").replace(TF_PREFIX, ""); }
-    return { number, type: "mcq", prompt: prompt.trim(), choices: [], correctAnswer: -1, explanation: "", issues: [], tfHint, answerToken: null };
+    return { number, type: "mcq", passage: "", prompt: prompt.trim(), choices: [], correctAnswer: -1, explanation: "", issues: [], tfHint, answerToken: null, section };
   };
   const finish = () => {
     if (current && (current.prompt || current.choices.length)) drafts.push(current);
     current = null;
   };
+  /** Is "12." a real next question, or just a number inside a paragraph ("20 - 30 percent ...")? */
+  const plausible = (n: number, separator: string) => {
+    if (lastNumber === null || n === 1) return true;
+    if (separator === "." || separator === ")") return n > lastNumber && n <= lastNumber + 3;
+    return n === lastNumber + 1;
+  };
 
-  for (const line of lines) {
+  for (const { text: line, gap } of lines) {
     if (KEY_HEADER.test(line)) { finish(); mode = "key"; continue; }
     if (mode === "key") {
       let matched = false;
@@ -145,13 +189,14 @@ function parseText(raw: string): { questions: ParsedQuestion[]; warnings: string
     if (explanation && current) { current.explanation = explanation[1].trim(); mode = "explanation"; continue; }
 
     const question = line.match(QUESTION);
-    if (question && KEY_ONLY.test(question[2].trim())) {
-      answerKey.set(Number(question[1]), question[2].replace(/[^a-z]/gi, ""));
+    if (question && KEY_ONLY.test(question[3].trim())) {
+      answerKey.set(Number(question[1]), question[3].replace(/[^a-z]/gi, ""));
       continue;
     }
-    if (question) {
+    if (question && plausible(Number(question[1]), question[2])) {
       finish();
-      current = start(Number(question[1]), question[2]);
+      lastNumber = Number(question[1]);
+      current = start(lastNumber, question[3]);
       mode = "prompt";
       continue;
     }
@@ -159,6 +204,7 @@ function parseText(raw: string): { questions: ParsedQuestion[]; warnings: string
     // Section headings switch the default question type for what follows.
     if (!CHOICE.test(line) && line.length < 120 && (TF_HEADER.test(line) || MCQ_HEADER.test(line)) && (SECTION.test(line) || !current || current.choices.length || mode !== "prompt")) {
       finish();
+      section++;
       tfSection = TF_HEADER.test(line) && !MCQ_HEADER.test(line);
       continue;
     }
@@ -180,31 +226,58 @@ function parseText(raw: string): { questions: ParsedQuestion[]; warnings: string
       continue;
     }
 
-    if (!current) {
+    // A passage or new instructions after a finished question start a new block instead of
+    // being glued onto its last choice or its explanation.
+    const leavesQuestion = current && current.number !== null && (
+      (mode === "choices" && (BLOCK_START.test(line) || line.length > 150 || (gap && line.length > 80))) ||
+      (mode === "explanation" && BLOCK_START.test(line))
+    );
+    if (!current || leavesQuestion) {
+      finish();
       current = start(null, line);
       mode = "prompt";
       continue;
     }
-    if (mode === "explanation") current.explanation = `${current.explanation} ${line}`.trim();
+    if (mode === "explanation") current.explanation = joinText(current.explanation, line, gap);
     else if (mode === "choices" && current.choices.length) current.choices[current.choices.length - 1] += ` ${line}`;
-    else current.prompt = `${current.prompt} ${line}`.trim();
+    else current.prompt = joinText(current.prompt, line, gap);
   }
   finish();
 
+  // Unnumbered blocks: reading passages are attached to the questions after them; anything else
+  // (titles, instructions) is skipped and also ends the previous passage.
   const questions: ParsedQuestion[] = [];
-  let skipped = 0;
+  let skipped = 0, passages = 0;
+  let passage: { text: string; section: number; from: number | null; to: number | null } | null = null;
   for (const d of drafts) {
+    if (d.number === null && !d.choices.length) {
+      const isPassage = d.prompt.length >= 150 || PASSAGE_WORDS.test(d.prompt);
+      if (isPassage && d.prompt.length >= 60) {
+        const range = d.prompt.match(QUESTION_RANGE);
+        passage = { text: d.prompt, section: d.section, from: range ? Number(range[1]) : null, to: range ? Number(range[2]) : null };
+        passages++;
+      } else {
+        // A short title or instruction inside a numbered range does not end the passage.
+        if (!(passage?.to && d.section === passage.section)) passage = null;
+        skipped++;
+      }
+      continue;
+    }
+    if (passage && (d.section !== passage.section || (passage.to !== null && d.number !== null && d.number > passage.to))) passage = null;
+    const inRange = passage && (passage.from === null || d.number === null || d.number >= passage.from);
+
     const token = d.answerToken ?? (d.number !== null ? answerKey.get(d.number) ?? null : null);
     const tfAnswer = token !== null && /^(true|false|t|f)$/i.test(token);
     const isTrueFalse = isTrueFalseChoices(d.choices) || (!d.choices.length && (d.tfHint || tfAnswer));
     if (!isTrueFalse && !d.choices.length) { skipped++; continue; }
     const type: QuestionType = isTrueFalse ? "truefalse" : "mcq";
     const q: ParsedQuestion = {
-      number: d.number, type, prompt: d.prompt, choices: type === "truefalse" ? [...TRUE_FALSE] : d.choices,
+      number: d.number, type, passage: inRange && passage ? passage.text : "", prompt: d.prompt, choices: type === "truefalse" ? [...TRUE_FALSE] : d.choices,
       correctAnswer: token !== null ? answerFor(token, type) : -1, explanation: d.explanation, issues: [],
     };
     questions.push(validate(q));
   }
+  if (passages) warnings.push(`${passages} reading passage${passages === 1 ? " was" : "s were"} found and attached to ${passages === 1 ? "its" : "their"} questions. Check them below.`);
   if (skipped) warnings.push(`${skipped} block${skipped === 1 ? "" : "s"} of text without answer choices (titles or instructions) were skipped.`);
   if (!questions.length) warnings.push("No questions were recognised. Number your questions, start choices with A., B., C., D., and mark true/false questions with a “True or False” heading or (True/False).");
   return { questions, warnings };

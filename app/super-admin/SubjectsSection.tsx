@@ -153,7 +153,7 @@ function SubjectDialog({ draft, onClose, onSaved }: { draft: Draft; onClose: () 
             return (
               <button key={g} type="button" role="checkbox" aria-checked={on} onClick={() => toggleGrade(g)} className={`relative rounded-xl border-2 py-2 text-center ${on ? "border-royal bg-blue-50 text-royal" : "border-slate-200 text-slate-500"}`}>
                 {on && <Check size={12} className="absolute right-1.5 top-1.5" />}
-                <span className="block text-lg font-extrabold leading-5">{g.split(" ")[1]}</span><span className="text-[10px] font-bold uppercase tracking-wider">Grade</span>
+                <span className="block text-lg font-extrabold leading-5">{g.split(" ")[1]}</span><span className="text-[10px] font-bold">Grade</span>
               </button>
             );
           })}

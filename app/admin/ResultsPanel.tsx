@@ -37,7 +37,7 @@ type Sort = { key: SortKey; dir: 1 | -1 };
 
 function SortButton({ k, sort, setSort, children }: { k: SortKey; sort: Sort; setSort: (update: (s: Sort) => Sort) => void; children: React.ReactNode }) {
   return (
-    <button onClick={() => setSort((s) => ({ key: k, dir: s.key === k ? (s.dir === 1 ? -1 : 1) : k === "name" ? 1 : -1 }))} className={`inline-flex items-center gap-1 uppercase ${sort.key === k ? "text-navy" : ""}`}>
+    <button onClick={() => setSort((s) => ({ key: k, dir: s.key === k ? (s.dir === 1 ? -1 : 1) : k === "name" ? 1 : -1 }))} className={`inline-flex items-center gap-1 ${sort.key === k ? "text-navy" : ""}`}>
       {children}<ArrowDownUp size={11} className={sort.key === k ? "text-royal" : "opacity-40"} />
     </button>
   );
@@ -90,10 +90,10 @@ export default function ResultsPanel({ subject, rows, subjectQuery }: { subject:
           <thead className="border-b border-slate-200 text-[11px] font-bold tracking-wider text-slate-500">
             <tr>
               <th className="pb-3"><SortButton sort={sort} setSort={setSort} k="name">Student</SortButton></th>
-              <th className="pb-3 uppercase">Grade</th>
+              <th className="pb-3">Grade</th>
               <th className="pb-3"><SortButton sort={sort} setSort={setSort} k="answers">Answers</SortButton></th>
               <th className="pb-3"><SortButton sort={sort} setSort={setSort} k="accuracy">Accuracy</SortButton></th>
-              <th className="pb-3 uppercase">Standing</th>
+              <th className="pb-3">Standing</th>
               <th className="pb-3"><SortButton sort={sort} setSort={setSort} k="last">Last active</SortButton></th>
             </tr>
           </thead>
@@ -186,7 +186,7 @@ function StudentDrawer({ id, subjectQuery, onClose }: { id: string; subjectQuery
 
               {detail.units.length > 0 && (
                 <>
-                  <p className="mt-6 text-xs font-bold uppercase tracking-wider text-slate-400">By unit</p>
+                  <p className="mt-6 text-xs font-bold text-slate-400">By unit</p>
                   <ul className="mt-2 grid gap-2.5">
                     {detail.units.map((u) => {
                       const up = pct(u.correct, u.total);
@@ -202,7 +202,7 @@ function StudentDrawer({ id, subjectQuery, onClose }: { id: string; subjectQuery
                 </>
               )}
 
-              <p className="mt-6 text-xs font-bold uppercase tracking-wider text-slate-400">Answers ({detail.attempts.length})</p>
+              <p className="mt-6 text-xs font-bold text-slate-400">Answers ({detail.attempts.length})</p>
               {!detail.attempts.length && <p className="mt-3 text-sm text-slate-500">This student hasn&apos;t answered any questions in this subject yet.</p>}
               <ul className="mt-2 grid gap-2">
                 {detail.attempts.map((a) => (

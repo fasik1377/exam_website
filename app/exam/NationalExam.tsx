@@ -3,9 +3,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import { AlertTriangle, BookMarked, CalendarDays, CheckCircle2, ChevronLeft, ChevronRight, Clock3, Compass, Eraser, Flag, LayoutGrid, LoaderCircle, Maximize, PanelRightClose, PanelRightOpen, Send, ShieldAlert, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import RichText from "@/app/components/RichText";
+import PassageBox from "@/app/components/PassageBox";
 import { xpFor } from "@/lib/gamification";
 
-export type ExamQuestion = { id: string; type?: "mcq" | "truefalse"; question: string; choices: string[]; answer: number; explanation: string; teacher: string; unit: string; year: string };
+export type ExamQuestion = { id: string; type?: "mcq" | "truefalse"; passage?: string; question: string; choices: string[]; answer: number; explanation: string; teacher: string; unit: string; year: string };
 export type ExamResult = { choice: number; correct: boolean; timedOut: boolean; skipped?: boolean; xp: number; combo: number; coins?: number };
 export type ExamReport = { timeUsed: number; timeAllowed: number; violations: number; flagged: number; unanswered: number; autoSubmitted: null | "time" | "violations" };
 
@@ -197,12 +198,12 @@ export default function NationalExam({ questions, subject, grade, candidate, sec
           <h1 className="mt-2 text-2xl font-extrabold sm:text-3xl">{subject}</h1>
           <div className="mt-5 grid gap-3 text-sm sm:grid-cols-4">
             {[["Candidate", candidate], ["Grade", grade], ["Questions", String(questions.length)], ["Time allowed", `${Math.round(timeAllowed / 60)} minutes`]].map(([k, v]) => (
-              <div key={k} className="rounded-2xl bg-white/10 p-3"><p className="text-[11px] font-bold uppercase tracking-wider text-white/60">{k}</p><p className="truncate font-extrabold">{v}</p></div>
+              <div key={k} className="rounded-2xl bg-white/10 p-3"><p className="text-[11px] font-bold text-white/60">{k}</p><p className="truncate font-extrabold">{v}</p></div>
             ))}
           </div>
         </div>
         <div className="p-6 sm:p-8">
-          <h2 className="text-lg font-extrabold">Exam rules — read before you start</h2>
+          <h2 className="text-lg font-extrabold">Exam rules: read before you start</h2>
           <ol className="mt-4 grid gap-2.5 text-sm text-slate-700">
             {([
               [Clock3, `One clock for the whole exam (${Math.round(timeAllowed / 60)} minutes). When it reaches zero your answers are submitted automatically.`],
@@ -282,7 +283,7 @@ export default function NationalExam({ questions, subject, grade, candidate, sec
     <div onCopy={(e) => e.preventDefault()} onCut={(e) => e.preventDefault()} onContextMenu={(e) => e.preventDefault()}>
       {/* Exam bar */}
       <div className="sticky top-[4.5rem] z-20 mb-4 flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white/95 px-4 py-3 shadow-sm backdrop-blur">
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 basis-full sm:basis-auto">
           <p className="truncate text-sm font-semibold text-royal">{grade} · {subject} · exam</p>
           <p className="truncate text-sm font-semibold text-slate-500">{candidate} · {answeredCount}/{questions.length} answered{violations ? <span className="ml-2 font-bold text-red-600">· left exam {violations}/{MAX_VIOLATIONS}</span> : null}</p>
         </div>
@@ -316,7 +317,8 @@ export default function NationalExam({ questions, subject, grade, candidate, sec
                 {q.unit && <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-slate-600"><BookMarked size={12} />{q.unit}</span>}
               </p>
             )}
-            {q.type === "truefalse" && <p className="mt-4 inline-flex rounded-full bg-gold/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-800">True or false?</p>}
+            {q.type === "truefalse" && <p className="mt-4 inline-flex rounded-full bg-gold/15 px-3 py-1 text-xs font-bold text-amber-800">True or false?</p>}
+            {q.passage && <PassageBox key={q.passage.slice(0, 80)} text={q.passage} className="mt-4 select-none" />}
             <div className="mt-4 select-none text-lg font-bold leading-8"><RichText text={q.question} /></div>
             <div className="mt-5 grid select-none gap-2.5" role="radiogroup" aria-label={`Answer to question ${current + 1}`}>
               {q.choices.map((choice, i) => {
@@ -376,7 +378,7 @@ export default function NationalExam({ questions, subject, grade, candidate, sec
               </div>
               {[["Not answered", answers.map((a, i) => (a === null ? i : -1)).filter((i) => i >= 0), "bg-slate-100 text-slate-700"], ["Flagged", flags.map((f, i) => (f ? i : -1)).filter((i) => i >= 0), "bg-amber-100 text-amber-800"]].map(([label, list, tone]) => (list as number[]).length > 0 && (
                 <div key={label as string} className="mt-4">
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500">{label as string}</p>
+                  <p className="text-xs font-bold text-slate-500">{label as string}</p>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">{(list as number[]).map((i) => <button key={i} type="button" onClick={() => { setReview(false); go(i); }} className={`h-8 min-w-8 rounded-lg px-2 text-xs font-extrabold hover:ring-2 hover:ring-navy ${tone as string}`}>{i + 1}</button>)}</div>
                 </div>
               ))}

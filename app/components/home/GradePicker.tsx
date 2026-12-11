@@ -135,7 +135,7 @@ function Picker({ initialGrade, initialStream, personal, signedIn: user }: { ini
                   <span className="relative min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-2 font-bold">
                       {subject.name}
-                      {withStream && isCommon(subject) && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">Common</span>}
+                      {withStream && isCommon(subject) && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-500">Common</span>}
                     </span>
                     <span className="block font-amharic text-sm text-slate-500">{subject.amharic}</span>
                   </span>

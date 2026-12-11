@@ -33,6 +33,8 @@ export type DbQuestion = {
   year: string;
   /** "mcq" (default for older questions) or "truefalse" (choices are always ["True", "False"]). */
   type?: "mcq" | "truefalse";
+  /** Reading passage shown above the question (shared by a group of questions); optional. */
+  passage?: string;
   prompt: string;
   choices: string[];
   correctAnswer: number;

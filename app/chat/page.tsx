@@ -312,7 +312,7 @@ function Thread({ chat, myRole, onBack, onSent }: { chat: Chat; myRole: string; 
                         {!m.mine && room && !grouped && (
                           <p className="mb-0.5 flex items-center gap-1.5 text-xs font-bold">
                             {m.senderName}
-                            {m.senderRole === "admin" && <span className="rounded-full bg-gold/20 px-1.5 py-px text-[9px] font-extrabold uppercase tracking-wider text-amber-800">Teacher</span>}
+                            {m.senderRole === "admin" && <span className="rounded-full bg-gold/20 px-1.5 py-px text-[9px] font-extrabold text-amber-800">Teacher</span>}
                           </p>
                         )}
                         <p className="whitespace-pre-wrap break-words">{m.deleted ? "Message deleted" : m.body}</p>

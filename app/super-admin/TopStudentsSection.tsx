@@ -162,7 +162,7 @@ export default function TopStudentsSection({ onToast }: { onToast: (ok: boolean,
           </div>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[560px] text-sm">
-              <thead><tr className="text-left text-xs uppercase tracking-wider text-slate-400"><th className="pb-2">#</th><th className="pb-2">Student</th><th className="pb-2 text-right">Answers</th><th className="pb-2 text-right">Correct</th><th className="pb-2 text-right">Days</th><th className="pb-2 pl-4">Score</th></tr></thead>
+              <thead><tr className="text-left text-xs text-slate-400"><th className="pb-2">#</th><th className="pb-2">Student</th><th className="pb-2 text-right">Answers</th><th className="pb-2 text-right">Correct</th><th className="pb-2 text-right">Days</th><th className="pb-2 pl-4">Score</th></tr></thead>
               <tbody>
                 {preview.slice(0, 25).map((r) => (
                   <tr key={r.userId} className={`border-t border-slate-100 ${r.eligible ? "" : "text-slate-400"}`}>

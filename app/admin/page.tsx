@@ -14,13 +14,14 @@ import SourceFields from "./SourceFields";
 import BackButton from "@/app/components/BackButton";
 import { gradesFor } from "@/lib/subjects";
 import ImportDialog from "./ImportDialog";
+import PassageField from "./PassageField";
 import QuestionsPanel, { type QuestionRow } from "./QuestionsPanel";
 import ResultsPanel, { type StudentRow } from "./ResultsPanel";
 import TeacherOverview, { type Overview } from "./TeacherOverview";
 
 type Tab = "overview" | "questions" | "results";
 
-const initial = { type: "mcq" as "mcq" | "truefalse", subject: "Mathematics", grade: "Grade 12", unit: "", year: "", question: "", choices: ["", "", "", ""], correctAnswer: 0, explanation: "" };
+const initial = { type: "mcq" as "mcq" | "truefalse", subject: "Mathematics", grade: "Grade 12", unit: "", year: "", passage: "", question: "", choices: ["", "", "", ""], correctAnswer: 0, explanation: "" };
 
 async function getJson<T>(url: string): Promise<{ data?: T; error?: string }> {
   const response = await fetch(url, { cache: "no-store" }).catch(() => null);
@@ -106,7 +107,7 @@ export default function TeacherDashboard() {
     if (!response?.ok) return setError(data?.error || "Could not publish the question.");
     const another = (event.nativeEvent as SubmitEvent).submitter?.getAttribute("name") === "another";
     // Keep subject/grade/unit/type when adding several questions in a row.
-    setForm({ ...initial, type: form.type, subject: form.subject, grade: formGrade, unit: form.unit, year: form.year, choices: form.type === "truefalse" ? ["True", "False"] : ["", "", "", ""] });
+    setForm({ ...initial, type: form.type, subject: form.subject, grade: formGrade, unit: form.unit, year: form.year, passage: another ? form.passage : "", choices: form.type === "truefalse" ? ["True", "False"] : ["", "", "", ""] });
     if (!another) setOpen(false);
     setNotice({ ok: true, text: another ? "Question published — ready for the next one." : "Question published to the student exam bank." });
     load();
@@ -164,7 +165,7 @@ export default function TeacherDashboard() {
             </div>
             <div className="grid grid-cols-3 gap-3 text-center">
               {[{ label: "Accuracy", value: `${accuracy}%` }, { label: "Answers", value: overview?.answers ?? "–" }, { label: "Questions", value: overview?.questions ?? "–" }].map((s) => (
-                <div key={s.label} className="bg-white/10 ring-1 ring-white/15 min-w-24 rounded-2xl px-4 py-3"><p className="text-2xl font-extrabold tabular-nums">{s.value}</p><p className="text-[11px] font-semibold uppercase tracking-wider text-white/60">{s.label}</p></div>
+                <div key={s.label} className="bg-white/10 ring-1 ring-white/15 min-w-24 rounded-2xl px-4 py-3"><p className="text-2xl font-extrabold tabular-nums">{s.value}</p><p className="text-[11px] font-semibold text-white/60">{s.label}</p></div>
               ))}
             </div>
           </div>
@@ -231,6 +232,7 @@ export default function TeacherDashboard() {
                   </button>
                 ))}
               </div>
+              <PassageField className="mt-4" value={form.passage} onChange={(passage) => setForm({ ...form, passage })} hint="For comprehension questions. When you save and add another, the passage is kept for the next question." />
               <CodeTextarea className="mt-4" required label={form.type === "truefalse" ? "Statement" : "Question"} rows={4} value={form.question} onChange={(question) => setForm({ ...form, question })} placeholder={form.type === "truefalse" ? "e.g. Lake Tana is the source of the Blue Nile." : "e.g. What is the value of x if 3x + 6 = 21?  (Use Code block for programming questions)"} />
               {form.type === "truefalse" ? (
                 <div className="mt-4">

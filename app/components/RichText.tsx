@@ -56,7 +56,7 @@ export function CodeBlock({ code, lang, compact = false }: { code: string; lang:
       <div className="flex items-center justify-between border-b border-[#1f2b44] bg-[#111c31] px-3 py-1.5">
         <span className="flex items-center gap-1.5">
           <i className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" /><i className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" /><i className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-          <span className="ml-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">{languageLabel(lang)}</span>
+          <span className="ml-2 text-[11px] font-bold text-slate-400">{languageLabel(lang)}</span>
         </span>
         {!compact && (
           <span className="flex items-center gap-1">

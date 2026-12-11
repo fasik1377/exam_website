@@ -16,7 +16,7 @@ export default function GradePills({ value, onChange, allowed = [...GRADES], lab
               title={ok ? g : `${subject ?? "This subject"} isn't offered in ${g}`}
               className={`rounded-xl border-2 py-2 text-center transition ${on ? "border-royal bg-blue-50 text-royal" : ok ? "border-slate-200 text-slate-600 hover:border-slate-300" : "cursor-not-allowed border-dashed border-slate-200 text-slate-300"}`}>
               <span className="block text-lg font-extrabold leading-5">{g.split(" ")[1]}</span>
-              <span className="text-[10px] font-bold uppercase tracking-wider">Grade</span>
+              <span className="text-[10px] font-bold">Grade</span>
             </button>
           );
         })}

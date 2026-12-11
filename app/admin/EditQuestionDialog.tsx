@@ -8,6 +8,7 @@ import { useSubjects } from "@/app/components/useSubjects";
 import { gradesFor } from "@/lib/subjects";
 import ChoiceEditor from "./ChoiceEditor";
 import SourceFields from "./SourceFields";
+import PassageField from "./PassageField";
 import type { QuestionRow } from "./QuestionsPanel";
 
 /** Edit a published question: text, choices (add / remove), correct answer, explanation, grade, unit, year. */
@@ -16,7 +17,7 @@ export default function EditQuestionDialog({ question, subject, onClose, onSaved
 }) {
   const subjects = useSubjects();
   const [form, setForm] = useState({
-    type: question.type, prompt: question.prompt, choices: [...question.choices], correctAnswer: question.correctAnswer,
+    type: question.type, passage: question.passage ?? "", prompt: question.prompt, choices: [...question.choices], correctAnswer: question.correctAnswer,
     explanation: question.explanation, grade: question.grade, unit: question.unit, year: question.year,
   });
   const [saving, setSaving] = useState(false);
@@ -42,7 +43,7 @@ export default function EditQuestionDialog({ question, subject, onClose, onSaved
     setError("");
     const response = await fetch("/api/questions", {
       method: "PATCH", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id: question.id, type: form.type, question: form.prompt, choices: form.choices.map((c) => c.trim()), correctAnswer: form.correctAnswer, explanation: form.explanation, grade: form.grade, unit: form.unit, year: form.year }),
+      body: JSON.stringify({ id: question.id, type: form.type, passage: form.passage, question: form.prompt, choices: form.choices.map((c) => c.trim()), correctAnswer: form.correctAnswer, explanation: form.explanation, grade: form.grade, unit: form.unit, year: form.year }),
     }).catch(() => null);
     const data = await response?.json().catch(() => ({}));
     setSaving(false);
@@ -73,6 +74,7 @@ export default function EditQuestionDialog({ question, subject, onClose, onSaved
           ))}
         </div>
 
+        <PassageField className="mt-5" value={form.passage} onChange={(passage) => setForm({ ...form, passage })} hint="Changes here apply to this question only." />
         <CodeTextarea className="mt-5" label="Question" required rows={3} value={form.prompt} onChange={(prompt) => setForm({ ...form, prompt })} />
         <p className="mt-4 text-sm font-bold">{form.type === "truefalse" ? "Correct answer" : "Choices"}</p>
         <div className="mt-2"><ChoiceEditor type={form.type} name="edit" choices={form.choices} correctAnswer={form.correctAnswer} onChange={(next) => setForm({ ...form, ...next })} /></div>

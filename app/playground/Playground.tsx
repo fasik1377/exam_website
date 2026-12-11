@@ -114,7 +114,7 @@ export default function Playground({ storageKey, initial, title = "Code playgrou
             {examplesOpen && (
               <motion.ul initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} className="absolute right-0 z-30 mt-1 w-60 overflow-hidden rounded-xl border border-slate-200 bg-white p-1 shadow-xl">
                 {EXAMPLES.map((ex) => (
-                  <li key={ex.id}><button type="button" onClick={() => pick(ex)} className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm hover:bg-slate-50"><span className="font-semibold">{ex.title}</span><span className="text-[10px] font-bold uppercase text-slate-400">{ex.level}</span></button></li>
+                  <li key={ex.id}><button type="button" onClick={() => pick(ex)} className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm hover:bg-slate-50"><span className="font-semibold">{ex.title}</span><span className="text-[10px] font-bold capitalize text-slate-400">{ex.level}</span></button></li>
                 ))}
               </motion.ul>
             )}

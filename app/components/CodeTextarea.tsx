@@ -7,6 +7,11 @@ import { LANGUAGES } from "@/lib/highlight";
 
 const LANG_KEY = "codeLang";
 
+/** Rows needed to show the text without scrolling: wrapped lines count too (code does not wrap). */
+function fitRows(text: string, code: boolean) {
+  return text.split("\n").reduce((n, line) => n + (code ? 1 : Math.max(1, Math.ceil(line.length / 90))), 0) + 1;
+}
+
 /**
  * Textarea for question text and explanations with a small code toolbar:
  * insert a ``` code block in a chosen language, wrap a selection as `inline code`,
@@ -70,7 +75,7 @@ export default function CodeTextarea({ value, onChange, rows = 3, placeholder, r
           {value.trim() ? <RichText text={value} /> : <span className="text-slate-400">Nothing to preview yet.</span>}
         </div>
       ) : (
-        <textarea ref={ref} data-math="" required={required} value={value} onChange={(e) => onChange(e.target.value)} onKeyDown={onKeyDown} rows={hasCode ? Math.max(rows, Math.min(18, value.split("\n").length + 1)) : rows} placeholder={placeholder} spellCheck={!hasCode}
+        <textarea ref={ref} data-math="" required={required} value={value} onChange={(e) => onChange(e.target.value)} onKeyDown={onKeyDown} rows={Math.max(rows, Math.min(18, fitRows(value, hasCode)))} placeholder={placeholder} spellCheck={!hasCode}
           className={`mt-2 w-full rounded-xl border border-slate-200 p-3 font-normal ${hasCode ? "font-mono text-[13px] leading-6" : ""}`} />
       )}
       <p className="mt-1 text-[11px] text-slate-400">Maths: <b>∑ Math</b> or type LaTeX between $ signs, e.g. <code className="font-mono">{"$\\frac{1}{2}$"}</code> · Code: <b>Code block</b> or `backticks` · <b>Preview</b> shows what students see.</p>

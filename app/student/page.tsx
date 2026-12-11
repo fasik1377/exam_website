@@ -295,7 +295,7 @@ function GradeEditor({ initialGrade, initialStream, required, onCancel, onSaved 
       <div className="mt-4 grid max-w-md grid-cols-4 gap-2">
         {GRADES.map((g) => (
           <button key={g} type="button" onClick={() => { setGrade(g); if (!needsStream(g)) setStream(""); }} className={`rounded-xl border-2 py-2.5 text-center ${grade === g ? "border-royal bg-blue-50 text-royal" : "border-slate-200 text-slate-600 hover:border-slate-300"}`}>
-            <span className="block text-lg font-extrabold leading-5">{g.split(" ")[1]}</span><span className="text-[10px] font-bold uppercase tracking-wider">Grade</span>
+            <span className="block text-lg font-extrabold leading-5">{g.split(" ")[1]}</span><span className="text-[10px] font-bold">Grade</span>
           </button>
         ))}
       </div>

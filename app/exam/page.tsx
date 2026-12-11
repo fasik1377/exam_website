@@ -14,10 +14,11 @@ import type { Project } from "@/app/playground/examples";
 import Calculator from "./Calculator";
 import NationalExam, { MAX_VIOLATIONS, type ExamReport, type ExamResult } from "./NationalExam";
 import RichText from "@/app/components/RichText";
+import PassageBox from "@/app/components/PassageBox";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
 
-type Question = { id: string; type?: "mcq" | "truefalse"; question: string; choices: string[]; answer: number; explanation: string; teacher: string; unit: string; year: string };
+type Question = { id: string; type?: "mcq" | "truefalse"; passage?: string; question: string; choices: string[]; answer: number; explanation: string; teacher: string; unit: string; year: string };
 type SessionUser = { id: string; name: string; role: string; plan: "free" | "monthly" | "yearly" | "teacher" };
 /** One answered (or timed-out) question in this sitting. */
 type Result = ExamResult;
@@ -266,8 +267,9 @@ function Exam() {
                 {question.unit && <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-slate-600"><BookMarked size={12} />{question.unit}</span>}
               </p>
             )}
-            {question.type === "truefalse" && <p className="mt-8 inline-flex rounded-full bg-gold/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-800">True or false?</p>}
-            <div className={`${question.type === "truefalse" ? "mt-3" : "mt-8"} text-xl font-bold leading-8`}><RichText text={question.question} /></div>
+            {question.type === "truefalse" && <p className="mt-8 inline-flex rounded-full bg-gold/15 px-3 py-1 text-xs font-bold text-amber-800">True or false?</p>}
+            {question.passage && <PassageBox key={question.passage.slice(0, 80)} text={question.passage} className="mt-6" />}
+            <div className={`${question.type === "truefalse" ? "mt-3" : question.passage ? "mt-5" : "mt-8"} text-xl font-bold leading-8`}><RichText text={question.question} /></div>
             <div className={`mt-6 grid gap-3 ${question.type === "truefalse" ? "grid-cols-2" : ""}`}>{question.choices.map((choice, i) => {
               if (removed[index]?.includes(i) && selected === null) return <div key={`${choice}-${i}`} className="rounded-xl border-2 border-dashed border-slate-200 p-4 text-sm text-slate-300 line-through">{String.fromCharCode(65 + i)}. removed by 50/50</div>;
               const isAnswer = i === question.answer;
@@ -377,7 +379,7 @@ function ModePicker({ subject, grade, total, available, seconds, onStart }: { su
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         {options.map((o) => (
           <button key={o.mode} onClick={() => onStart(o.mode)} className={`transition-colors hover:border-royal/40 group relative flex flex-col rounded-2xl border-2 p-5 text-left transition hover:border-royal ${last === o.mode ? "border-royal/60 bg-blue-50/40" : "border-slate-200"}`}>
-            {last === o.mode && <span className="absolute right-4 top-4 rounded-full bg-royal/10 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-royal">Last used</span>}
+            {last === o.mode && <span className="absolute right-4 top-4 rounded-full bg-royal/10 px-2 py-0.5 text-[10px] font-extrabold text-royal">Last used</span>}
             <span className={`grid h-12 w-12 place-items-center rounded-2xl ${o.mode === "exam" ? "bg-navy text-gold" : "bg-green-50 text-green-600"}`}><o.icon size={24} /></span>
             <span className="mt-4 text-lg font-extrabold">{o.title}</span>
             <span className="mt-1 text-sm text-slate-500">{o.text}</span>
@@ -465,6 +467,7 @@ function Summary({ subject, grade, questions, results: byIndex, total, saves, mo
               <div className="flex items-start gap-3">
                 <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-extrabold text-white ${r.correct ? "bg-green-500" : r.timedOut ? "bg-amber-400" : "bg-red-500"}`}>{i + 1}</span>
                 <div className="min-w-0 flex-1">
+                  {q.passage && <details className="mb-2 text-sm"><summary className="cursor-pointer font-semibold text-royal">Show the reading passage</summary><div className="mt-2 rounded-xl bg-white/80 p-3 leading-6 text-slate-700"><RichText text={q.passage} /></div></details>}
                   <div className="font-semibold"><RichText text={q.question} /></div>
                   <div className="mt-2 grid gap-1 text-sm">
                     {r.timedOut ? <p className="flex items-center gap-1.5 font-semibold text-amber-700"><Clock3 size={15} /> {r.skipped ? "Not answered" : "Not answered — time ran out"}</p>

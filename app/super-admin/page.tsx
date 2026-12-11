@@ -165,7 +165,7 @@ function SuperAdmin() {
           <Link href="/" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-white/60 hover:bg-white/5 hover:text-white"><Globe size={18} /> Visit website</Link>
         </nav>
         <div className="relative mt-auto">
-          <p className="mb-2 px-1 text-[11px] font-bold uppercase tracking-wider text-white/40">Signed in</p>
+          <p className="mb-2 px-1 text-[11px] font-bold text-white/40">Signed in</p>
           <AccountMenu tone="light" align="up" />
         </div>
       </aside>
@@ -309,7 +309,7 @@ function OverviewSection({ name, users, overview, pending, busy, onDecide, goTo,
             ].map((s) => (
               <div key={s.label} className="bg-white/10 ring-1 ring-white/15 min-w-24 rounded-2xl px-4 py-3">
                 <p className="text-2xl font-extrabold tabular-nums">{s.value}</p>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-white/60">{s.label}</p>
+                <p className="text-[11px] font-semibold text-white/60">{s.label}</p>
               </div>
             ))}
           </div>
@@ -359,7 +359,7 @@ function OverviewSection({ name, users, overview, pending, busy, onDecide, goTo,
             { label: "Teachers", value: count((u) => u.role === "admin"), color: SERIES.orange },
             { label: "Platform admins", value: count((u) => u.role === "super-admin"), color: SERIES.aqua },
           ]} />
-          <p className="mt-6 text-xs font-bold uppercase tracking-wider text-slate-400">Account status</p>
+          <p className="mt-6 text-xs font-bold text-slate-400">Account status</p>
           <ul className="mt-3 grid grid-cols-2 gap-2">
             {(Object.keys(STATUS_META) as Status[]).map((s) => {
               const meta = STATUS_META[s];
@@ -694,7 +694,7 @@ function UsersSection({ users, me, busy, onDecide, onSubject, onPassword, onDele
         </div>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[760px] text-left text-sm">
-            <thead className="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+            <thead className="border-b border-slate-200 text-xs text-slate-500">
               <tr><th className="pb-3">User</th><th className="pb-3">Role</th><th className="pb-3">Joined</th><th className="pb-3">Status</th><th className="pb-3 text-right">Actions</th></tr>
             </thead>
             <tbody>
@@ -800,7 +800,7 @@ function DeleteAccountDialog({ account, onClose, onDeleted }: { account: Account
         {!preview && !error && <div className="mt-4 h-20 animate-pulse rounded-2xl bg-slate-100" />}
         {preview && (
           <>
-            <p className="mt-4 text-xs font-bold uppercase tracking-wider text-slate-400">Also deleted</p>
+            <p className="mt-4 text-xs font-bold text-slate-400">Also deleted</p>
             <ul className="mt-2 grid grid-cols-3 gap-2 text-center">
               {items.map((i) => <li key={i.label} className="rounded-xl bg-red-50/60 p-2"><p className="text-lg font-extrabold tabular-nums text-red-700">{i.value}</p><p className="text-[11px] font-semibold text-slate-500">{i.label}</p></li>)}
             </ul>

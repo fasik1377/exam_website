@@ -56,7 +56,7 @@ export function TrendChart({ data, label }: { data: { date: string; count: numbe
       {table ? (
         <div className="max-h-56 overflow-auto rounded-xl border border-slate-100">
           <table className="w-full text-left text-sm">
-            <thead className="sticky top-0 bg-slate-50 text-xs uppercase text-slate-500"><tr><th className="px-3 py-2">Date</th><th className="px-3 py-2 text-right">{label}</th></tr></thead>
+            <thead className="sticky top-0 bg-slate-50 text-xs text-slate-500"><tr><th className="px-3 py-2">Date</th><th className="px-3 py-2 text-right">{label}</th></tr></thead>
             <tbody>{data.map((d) => <tr key={d.date} className="border-t border-slate-100"><td className="px-3 py-1.5">{shortDate(d.date)}</td><td className="px-3 py-1.5 text-right font-semibold tabular-nums">{d.count}</td></tr>)}</tbody>
           </table>
         </div>

@@ -34,7 +34,7 @@ export async function GET(request: Request) {
     const questions = full ? ordered : ordered.slice(0, settings.freeQuestions);
     return Response.json({
       limited: !full, total: all.length, freeQuestions: settings.freeQuestions, paymentRequired: settings.paymentRequired,
-      questions: questions.map((q) => ({ id: q._id?.toString(), subject: q.subject, grade: q.grade, unit: q.unit, year: q.year, type: q.type ?? "mcq", question: q.prompt, choices: q.choices, answer: q.correctAnswer, explanation: full ? q.explanation : "", teacher: q.teacherName })),
+      questions: questions.map((q) => ({ id: q._id?.toString(), subject: q.subject, grade: q.grade, unit: q.unit, year: q.year, type: q.type ?? "mcq", passage: q.passage ?? "", question: q.prompt, choices: q.choices, answer: q.correctAnswer, explanation: full ? q.explanation : "", teacher: q.teacherName })),
     });
   } catch (error) { return apiError(error); }
 }
@@ -60,7 +60,7 @@ function toQuestion(input: Record<string, unknown>, defaults: Defaults, teacher:
   const question: Omit<DbQuestion, "_id"> = {
     subject: cleanString(input.subject, 60) || defaults.subject, grade: cleanString(input.grade, 30) || defaults.grade,
     unit: cleanString(input.unit, 60) || defaults.unit, year: cleanString(input.year, 30) || defaults.year,
-    type, prompt: cleanString(input.question ?? input.prompt, 6000), choices, correctAnswer, explanation: cleanString(input.explanation, 6000),
+    type, passage: cleanString(input.passage, 20000), prompt: cleanString(input.question ?? input.prompt, 10000), choices, correctAnswer, explanation: cleanString(input.explanation, 10000),
     teacherName: teacher.name, createdBy: new ObjectId(teacher.id), published: input.published !== false, createdAt: now, updatedAt: now,
   };
   if (!question.subject || !question.grade) return "Choose a subject and grade";
@@ -131,7 +131,7 @@ async function editQuestion(filter: { _id: ObjectId }, body: Record<string, unkn
   if (typeof next === "string") return Response.json({ error: next }, { status: 400 });
   const allowed = gradesOf(await findSubject(current.subject, { includeHidden: true }));
   if (!allowed.includes(next.grade as Grade)) return Response.json({ error: `${current.subject} is offered for ${gradeRange(allowed)} — choose one of those grades` }, { status: 400 });
-  const changes = { type: next.type, prompt: next.prompt, choices: next.choices, correctAnswer: next.correctAnswer, explanation: next.explanation, grade: next.grade, unit: next.unit, year: next.year, updatedAt: new Date() };
+  const changes = { type: next.type, passage: next.passage ?? "", prompt: next.prompt, choices: next.choices, correctAnswer: next.correctAnswer, explanation: next.explanation, grade: next.grade, unit: next.unit, year: next.year, updatedAt: new Date() };
   await db.collection<DbQuestion>("questions").updateOne({ _id: current._id }, { $set: changes });
   // If the correct answer changed, re-mark students' earlier answers so their scores stay right.
   if (next.correctAnswer !== current.correctAnswer || next.type !== (current.type ?? "mcq")) {

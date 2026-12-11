@@ -43,7 +43,7 @@ export async function todaysQuestions(user: PublicUser) {
   const subjects = await getSubjects();
   const allowed = subjectsForStudent(user.grade, user.stream ?? null, subjects).map((s) => s.name);
   const pool = await (await getDb()).collection<DbQuestion>("questions")
-    .find({ published: true, grade: user.grade, subject: { $in: allowed } }, { projection: { _id: 1, subject: 1 } })
+    .find({ published: true, grade: user.grade, subject: { $in: allowed }, $or: [{ passage: { $exists: false } }, { passage: "" }] }, { projection: { _id: 1, subject: 1 } })
     .sort({ _id: 1 }).limit(2000).toArray();
   const random = seeded(`${today()}|${bucketOf(user)}`);
   const shuffled = [...pool];
