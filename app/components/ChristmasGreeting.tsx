@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Atom, BatteryCharging, BookOpen, Calculator, GraduationCap, Lightbulb, ListChecks, PenLine, Target, X } from "lucide-react";
 import { useState } from "react";
 import { useHydrated } from "@/app/components/useHydrated";
+import SantaSleigh from "@/app/components/SantaSleigh";
 
 /**
  * Christmas greeting in the site's navy and gold, with a study theme: a Christmas tree made of
@@ -54,7 +55,7 @@ function Greeting({ className, practiceHref }: { className: string; practiceHref
       {open && (
         <motion.div className={className} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
           <motion.section aria-label="Merry Christmas" initial={{ y: -16, scale: 0.98 }} animate={{ y: 0, scale: 1 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            style={{ backgroundColor: NAVY_CARD }} className="relative overflow-hidden rounded-3xl px-5 py-7 text-white ring-1 ring-gold/40 sm:px-8 sm:py-8">
+            style={{ backgroundColor: NAVY_CARD }} className="relative overflow-hidden rounded-3xl px-5 pb-7 pt-20 text-white ring-1 ring-gold/40 sm:px-8 sm:pb-8 sm:pt-28">
             {/* Gold rule along the top, drawn from left to right */}
             <span aria-hidden className="xmas-rule absolute inset-x-0 top-0 h-1 origin-left bg-gold" />
 
@@ -67,6 +68,9 @@ function Greeting({ className, practiceHref }: { className: string; practiceHref
                 <span key={i} className="xmas-twinkle absolute rounded-full" style={{ background: "#F4B740", left: `${x}%`, top: `${y}%`, width: s, height: s, animationDelay: `${delay}s` }} />
               ))}
             </div>
+
+            {/* Santa flies across the sky lane above the content */}
+            <SantaSleigh />
 
             <button type="button" onClick={close} aria-label="Close the Christmas greeting" className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full text-white/60 transition-colors hover:bg-white/10 hover:text-white">
               <X size={18} />

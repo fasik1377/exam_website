@@ -109,6 +109,26 @@ button:not(:disabled) {
 @keyframes xmas-star-in { from { opacity: 0; transform: translateY(-20px) scale(0.3) rotate(-180deg); } }
 @keyframes xmas-star-sway { 0%, 100% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(15deg) scale(1.12); } }
 
+/* Santa's sleigh: flies across the Christmas card, rests off-screen, then comes round again. */
+.santa-fly { left: -15rem; animation: santa-fly 16s linear 2.6s infinite both; }
+.santa-bob { animation: santa-bob 1.6s ease-in-out infinite; }
+.santa-wave { animation: santa-wave 0.9s ease-in-out infinite alternate; }
+.santa-leg { transform-box: fill-box; transform-origin: top center; animation: santa-leg 0.36s ease-in-out infinite alternate; }
+.santa-spark { animation: santa-spark 0.8s ease-in-out infinite; }
+@keyframes santa-fly {
+  0% { left: -15rem; }
+  62% { left: 105%; }
+  100% { left: 105%; }
+}
+@keyframes santa-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2deg); } }
+@keyframes santa-wave { from { transform: rotate(-12deg); } to { transform: rotate(22deg); } }
+@keyframes santa-leg { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } }
+@keyframes santa-spark { 0%, 100% { opacity: 0.15; transform: scale(0.6); } 50% { opacity: 1; transform: scale(1.2); } }
+@media (prefers-reduced-motion: reduce) {
+  /* Parked in the top corner, next to the close button, instead of flying. */
+  .santa-fly { animation: none !important; left: auto; right: 3.5rem; }
+}
+
 /* Study tip timer bar (duration is set inline). */
 .tip-progress {
   width: 0;
